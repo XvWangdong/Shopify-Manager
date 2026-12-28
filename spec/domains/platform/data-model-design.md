@@ -6,6 +6,8 @@
 > 关联：`../../prd.md`（F15、6.15）、`../../domain-module-design.md`（4.7、4.7.1 登录认证）、`../../agent-design.md`（6 Tool Gateway、7 Skill/Prompt 治理、9 审批、12 数据归属）、`../../technical-decision.md`、`../../ui-draft/page-designs.md`（3.0、3.8）、`../../data-model-conventions.md`、`./api-design.md`
 > 前端页面：`frontend/src/pages/auth.tsx`、`frontend/src/pages/platform.tsx`
 > 说明：本文定义 platform 域 `platform` schema 的数据表、字段类型、索引约束与数据归属；API 接口、JSON 请求/响应格式、错误码与事件见 `./api-design.md`；通用数据库约定见 `../../data-model-conventions.md`。
+>
+> **收敛说明（2026-12-28）**：通用底座表 `store`（本节 `platform.store`）、`file`（§2.7 `platform.file`）、`audit_log`/`idempotency_key`（§2.8）与 `outbox_events`/`event_inbox` 的目标归属已收敛到 `../shared/data-model-design.md`（schema `shared`）；`platform.file` 目标态拆为 `shared.file_object` + `shared.file_link`。本文对应章节在迁移期作为现状/过渡参考，落地以 shared 目标态为准；平台域保留 IAM（`app_user`/`role`/`user_site_scope`）、连接/凭证、审批、调度、迁移、Skill/Tool/Prompt、导出、通知、登录审计与外部 Webhook 去重等能力表。
 
 ---
 

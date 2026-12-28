@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import uuid
 from dataclasses import dataclass, field
 from typing import Literal
 
@@ -26,21 +25,8 @@ ALL_PERMISSIONS = frozenset(
 ROLE_PERMISSIONS: dict[str, frozenset[str]] = {
     "admin": ALL_PERMISSIONS,
     "platform_admin": ALL_PERMISSIONS,
-    "operator": frozenset(
-        {
-            "product:read",
-            "product:write",
-            "product:dd",
-            "product:catalog",
-            "product:publish",
-            "product:asset_select",
-            "product:listing",
-            "agent:use",
-        }
-    ),
-    "product_dev": frozenset(
-        {"product:read", "product:write", "product:dd", "product:catalog", "agent:use"}
-    ),
+    "operator": ALL_PERMISSIONS,
+    "product_dev": frozenset({"product:read", "product:write", "product:dd", "product:catalog", "agent:use"}),
     "viewer": frozenset({"product:read", "agent:use"}),
 }
 
@@ -73,17 +59,15 @@ def ensure_site_access(actor: ActorContext, store_id: str | None) -> None:
         raise DomainError("SITE_SCOPE_DENIED", "无权访问目标站点", 403)
 
 
-def _split_header(value: str | None) -> list[str]:
-    if not value:
-        return []
-    return [part.strip() for part in value.split(",") if part.strip()]
+def _split(value: str | None) -> list[str]:
+    return [part.strip() for part in (value or "").split(",") if part.strip()]
 
 
 def permissions_for_roles(roles: set[str]) -> frozenset[str]:
-    permissions: set[str] = set()
+    perms: set[str] = set()
     for role in roles:
-        permissions.update(ROLE_PERMISSIONS.get(role, frozenset()))
-    return frozenset(permissions)
+        perms.update(ROLE_PERMISSIONS.get(role, frozenset()))
+    return frozenset(perms)
 
 
 def get_actor(
@@ -94,16 +78,13 @@ def get_actor(
     x_permissions: str | None = Header(default=None, alias="X-Permissions"),
     x_actor_source: str | None = Header(default=None, alias="X-Actor-Source"),
 ) -> ActorContext:
-    roles = set(_split_header(x_roles)) or {"admin"}
-    permissions = (
-        frozenset(_split_header(x_permissions)) if x_permissions else permissions_for_roles(roles)
-    )
-    sites = _split_header(x_site_ids)
-    site_ids: frozenset[str] | None
+    roles = set(_split(x_roles)) or {"admin"}
+    permissions = frozenset(_split(x_permissions)) if x_permissions else permissions_for_roles(roles)
+    sites = _split(x_site_ids)
     if sites:
         site_ids = frozenset(sites)
     elif settings.default_site_ids:
-        site_ids = frozenset(_split_header(settings.default_site_ids))
+        site_ids = frozenset(_split(settings.default_site_ids))
     else:
         site_ids = None
     source = x_actor_source if x_actor_source in {"user", "agent", "system"} else "user"
@@ -135,7 +116,3 @@ def system_actor(agent_run_id: str | None = None, site_ids: frozenset[str] | Non
         source="system",
         agent_run_id=agent_run_id,
     )
-
-
-def new_user_id() -> str:
-    return str(uuid.uuid4())

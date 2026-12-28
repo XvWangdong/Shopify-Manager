@@ -6,6 +6,8 @@
 > 关联：`../../prd.md`（F15、6.15）、`../../domain-module-design.md`（4.7、4.7.1 登录认证）、`../../agent-design.md`（6 Tool Gateway、7 Skill/Prompt 治理、9 审批、12 数据归属）、`../../technical-decision.md`、`../../ui-draft/page-designs.md`（3.0、3.8）、`../../api-conventions.md`、`./data-model-design.md`
 > 前端页面：`frontend/src/pages/auth.tsx`、`frontend/src/pages/platform.tsx`
 > 说明：本文定义 `/api/v1/platform` API 接口、JSON 数据格式、错误码、事件与页面动作映射；表结构见 `./data-model-design.md`；通用 API 约定见 `../../api-conventions.md`。
+>
+> **收敛说明（2026-12-28）**：通用底座接口的目标态已收敛到 `../shared/api-design.md`（前缀 `/api/v1/shared`）：`/api/v1/platform/stores` → `/api/v1/shared/stores`、`/api/v1/platform/files/*` → `/api/v1/shared/files/*`、`/api/v1/platform/audit-logs` → `/api/v1/shared/audit-logs`；`platform.file.ready` 收敛为 `shared.file.ready`。过渡期旧路径保留别名/代理，随后下线；其余认证/连接/用户权限/审批/调度/迁移/Skill/导出/通知等平台能力接口仍以本文为准。
 
 ---
 

@@ -1,5 +1,12 @@
+from __future__ import annotations
+
 import os
 from dataclasses import dataclass
+
+from dotenv import load_dotenv
+
+# Load backend/.env if present (keys stay in local env, never committed).
+load_dotenv()
 
 
 @dataclass(frozen=True)
@@ -12,6 +19,8 @@ class Settings:
     default_site_ids: str = os.getenv("DEFAULT_SITE_IDS", "")
     crawler_timeout_s: int = int(os.getenv("CRAWLER_TIMEOUT_S", "10"))
     llm_stub: bool = os.getenv("LLM_STUB", "true").lower() in {"1", "true", "yes"}
+    postgres_checkpointer: bool = os.getenv("LANGGRAPH_POSTGRES_CHECKPOINTER", "false").lower() in {"1", "true", "yes"}
+    postgres_checkpointer_schema: str = os.getenv("LANGGRAPH_CHECKPOINTER_SCHEMA", "")
 
 
 settings = Settings()

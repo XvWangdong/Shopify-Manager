@@ -6,20 +6,15 @@ from datetime import datetime, timezone
 from decimal import Decimal
 from typing import Any
 
-from fastapi import Request
 from starlette.middleware.base import BaseHTTPMiddleware
 
 request_id_ctx: ContextVar[str] = ContextVar("request_id", default="")
 trace_id_ctx: ContextVar[str] = ContextVar("trace_id", default="")
 
 
-def new_request_id() -> str:
-    return "req_" + uuid.uuid4().hex
-
-
 class RequestContextMiddleware(BaseHTTPMiddleware):
-    async def dispatch(self, request: Request, call_next):
-        request_id = request.headers.get("X-Request-Id") or new_request_id()
+    async def dispatch(self, request, call_next):
+        request_id = request.headers.get("X-Request-Id") or "req_" + uuid.uuid4().hex
         trace_id = request.headers.get("traceparent") or uuid.uuid4().hex
         request.state.request_id = request_id
         request.state.trace_id = trace_id
@@ -35,7 +30,7 @@ class RequestContextMiddleware(BaseHTTPMiddleware):
         return response
 
 
-def ok(request: Request, data: Any = None, *, code: str = "OK", message: str = "success") -> dict[str, Any]:
+def ok(request, data: Any = None, *, code: str = "OK", message: str = "success") -> dict[str, Any]:
     return {
         "code": code,
         "message": message,
@@ -45,7 +40,7 @@ def ok(request: Request, data: Any = None, *, code: str = "OK", message: str = "
     }
 
 
-def error_envelope(request: Request, code: str, message: str, details: Any | None = None) -> dict[str, Any]:
+def error_envelope(request, code: str, message: str, details: Any | None = None) -> dict[str, Any]:
     body: dict[str, Any] = {
         "code": code,
         "message": message,
@@ -58,13 +53,7 @@ def error_envelope(request: Request, code: str, message: str, details: Any | Non
 
 
 def page_result(items: list[Any], page: int, page_size: int, total: int) -> dict[str, Any]:
-    return {
-        "items": items,
-        "page": page,
-        "page_size": page_size,
-        "total": total,
-        "has_next": page * page_size < total,
-    }
+    return {"items": items, "page": page, "page_size": page_size, "total": total, "has_next": page * page_size < total}
 
 
 def dec_str(value: Decimal | float | int | str | None) -> str | None:

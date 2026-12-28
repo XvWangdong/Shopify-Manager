@@ -13,6 +13,7 @@
 ### 1.1 一句话结论
 
 - 采用 **7 个业务域 → 7 个后端子模块**，每个域一个模块、一个 PostgreSQL schema；
+- 另设**全域共享底座** `shared`（schema `shared`，与 7 域同级但不是第 8 个业务域、无 UI 导航）：为 7 域与 `agent` 运行时提供站点上下文、字典、编号、文件对象、幂等、Outbox/Inbox、事件契约与操作审计等公共内核；详见 `domains/shared/README.md`、`spec/domains/shared/data-model-design.md`、`spec/domains/shared/api-design.md`；
 - 每个业务域在 UI 上对应一个一级导航，域内按 UI 的「子模块 / 页签 / 页面」组织；
 - **工作台、Agent 副驾驶、登录认证**不作为第 8/9 个业务域，分别归入 **跨域聚合视图 / 跨域 Agent 能力 / 平台域 IAM**；
 - UI 设计稿当前缺少登录/认证页面，本文在平台域补充 `platform.auth` 子模块与页面清单，作为 UI 文档同步补充项。
@@ -495,6 +496,7 @@ frontend/src/
 | 财务 | `finance` | `finance` | 站点归属/充值/成本/利润/提成/对账 |
 | 数据 | `intelligence` | `intelligence` | 指标口径/语义层/看板/查询审计 |
 | 平台 | `platform` | `platform` | 认证/连接/权限/审批/调度/迁移/Skill |
+| 全域共享底座（非业务域） | —（公共内核） | `shared`（独立） | 站点上下文/字典/编号/文件对象/幂等/Outbox-Inbox/事件契约/操作审计；不拥有业务状态、无 UI 页面 |
 | Agent 运行时 | —（架构层） | `agent`（独立） | checkpointer/运行记录/工具调用/trace，不计入 7 业务域 |
 
 - 业务表带 `store_id`（如适用）+ RLS；一域一 schema；跨 schema 只经接口/事件，不共享表。

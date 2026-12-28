@@ -1,34 +1,34 @@
 # spec/domains/product
 
-本文件夹用于保存 **商品域（Product）** 的设计与开发文档。
+本目录存放 **产品域（Product）** 的需求与开发文档。
 
-## 域信息
+## 基本信息
 
-- 后端子模块 / schema：`product`
-- UI 一级导航：商品
-- 域内子模块：选品、尽调、公司商品库、内容与素材、上架
-- 对应 PRD：F1 选品采集、F2 商品尽调、F3 公司商品库与自主研发直传、F4 详情页与素材生成、F5 多店铺上架
+- 后端模块 / schema：`product`
+- UI 一级菜单：产品
+- 功能模块：选品、尽调、公司产品库、内容与素材、上架
+- 对应 PRD：F1 选品采集、F2 产品尽调、F3 公司产品库（含独立站）、F4 详情页与素材生成、F5 刊登与上架
 - 默认 Agent：Product Agent
-- 主要职责：多渠道抓取与 AI 解析、候选去重、尽调测算/风险检查、商品主数据、站点化详情页与素材、Listing 上架
-- 关键边界：素材人工挑选入库；AI 不自动上线；上架经平台域连接出口；原始页面/解析结果留存可重放
+- 主要职责：多源抓取、AI 尽调与人工审核、候选品去重、产品库/站点化、详情页内容、素材生成、Listing 上架
+- 关键边界：素材人工勾选；AI 只出草稿；上架经平台审批；原始页面/证据留档
 
 ## 文件
 
-- `README.md`：说明本文件夹的整体作用、文件与子文件夹作用。
-- `data-model-design.md`：商品域 `product` schema 数据表设计（抓取/候选/尽调/商品库/详情页/素材生成/上架）。
-- `api-design.md`：商品域 `/api/v1/product` API 接口、JSON 数据格式、错误码与事件。
-- `implementation-design.md`：商品域 Agent 与 API 技术实现方案（后端分层/事务/异步/适配器、Product Agent 路由/子图/工具/人工门禁、测试评估与实施里程碑）。
-- `development-plan.md`：商品域开发任务拆分与开发计划（G0–G6 子任务组、M0–M6 里程碑、T0–T7 任务清单、验证命令与首版范围）。
+- `README.md`：本目录说明与文件/子目录用途
+- `data-model-design.md`：产品域 `product` schema 数据表设计（抓取/候选/尽调/产品库/详情页/素材任务/上架）
+- `api-design.md`：产品域 `/api/v1/product` API 接口、JSON 数据格式、错误码、事件
+- `implementation-design.md`：产品域 Agent 与 API 落地实现方案（分层、异步、错误码、Product Agent 路由/子图/工具/人工门槛、实施顺序）
+- `development-plan.md`：产品域开发分组与开发计划（G0–G6、里程碑 M0–M6、任务清单、验证、部署范围）
 
-## 子文件夹
+## 子目录
 
-当前暂无子文件夹。后续可按需创建 `design/`（详细设计）、`dev/`（开发/接口/测试）等。
+- `steps/`：按步骤组织的子计划 + 任务 + 当前状态/进度文件，总进度见 `steps/status.md`，步骤说明见 `steps/README.md`。当前 00–04 已完成，05 前端接入待开始
 
-## 关联文档
+## 相关文档
 
-- `../../domain-module-design.md`（4.1 商品域）
-- `../../agent-design.md`（Product Agent 与子图）
-- `../../agent-api-design.md`（Agent 运行时 API/SSE/恢复）
-- `../../technical-decision.md`（技术栈与 ADR）
-- `../../prd.md`（F1–F5）
-- `../../ui-draft/page-designs.md`（商品域页面）
+- `../../domain-module-design.md`：4.1 产品域
+- `../../agent-design.md`：Product Agent 的流程图
+- `../../agent-api-design.md`：Agent 运行时 API/SSE/恢复
+- `../../technical-decision.md`：技术栈与 ADR
+- `../../prd.md`：F1–F5
+- `../../ui-draft/page-designs.md`：产品域页面

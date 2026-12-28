@@ -37,6 +37,8 @@ def next_code(db: Session, column, prefix: str, start: int = 1, pad: int = 4) ->
 
 def get_or_404(db: Session, model, object_id: str, code: str, label: str):
     obj = db.get(model, object_id)
+    if obj is None and hasattr(model, "code"):
+        obj = db.query(model).filter(model.code == object_id).first()
     if obj is None:
         raise not_found(code, f"{label}不存在")
     return obj
@@ -56,7 +58,7 @@ def add_timeline(
         entity_type=entity_type,
         entity_id=entity_id,
         event_type=event_type,
-        summary=summary[:512],
+        summary=(summary or "")[:512],
         payload=payload or {},
         actor_type=actor.source if actor else "system",
         actor_id=(actor.agent_run_id or actor.user_id) if actor else None,
@@ -97,10 +99,11 @@ def emit_event(
 
 
 def normalize_url(url: str) -> str:
-    parsed = urlparse(url.strip())
+    raw = (url or "").strip()
+    parsed = urlparse(raw)
     scheme = parsed.scheme.lower() or "https"
     netloc = parsed.netloc.lower()
-    path = re.sub(r"/+$", "", parsed.path or "/") or "/"
+    path = re.sub(r"/+$", "", parsed.path or "")
     return urlunparse((scheme, netloc, path, "", "", ""))
 
 
@@ -124,7 +127,7 @@ def make_dedupe_key(
         return f"{source_type}:{source_item_id}"[:128]
     if source_url:
         return f"{source_type}:url:{normalize_url(source_url)}"[:128]
-    raw = f"{title}|{brand or ''}|{price or ''}"
+    raw = f"{(title or '').strip().lower()}|{(brand or '').strip().lower()}|{price or ''}"
     return f"{source_type}:hash:{sha256_text(raw)}"[:128]
 
 
@@ -146,6 +149,22 @@ def to_decimal(value: Any) -> Decimal | None:
     if value is None or value == "":
         return None
     return value if isinstance(value, Decimal) else Decimal(str(value))
+
+
+def to_jsonable(value: Any) -> Any:
+    if value is None or isinstance(value, (str, int, float, bool)):
+        return value
+    if isinstance(value, Decimal):
+        return format(value, "f")
+    if isinstance(value, datetime):
+        return value.replace(tzinfo=timezone.utc).isoformat() if value.tzinfo is None else value.astimezone(timezone.utc).isoformat()
+    if isinstance(value, dict):
+        return {str(k): to_jsonable(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple, set)):
+        return [to_jsonable(v) for v in value]
+    if hasattr(value, "model_dump"):
+        return to_jsonable(value.model_dump())
+    return str(value)
 
 
 def count_by_status(db: Session, column) -> dict[str, int]:

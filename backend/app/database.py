@@ -26,7 +26,7 @@ engine = create_engine(settings.database_url, connect_args=_connect_args, future
 if settings.database_url.startswith("sqlite"):
 
     @event.listens_for(engine, "connect")
-    def _sqlite_pragma(dbapi_connection, _connection_record):  # pragma: no cover - driver hook
+    def _sqlite_pragma(dbapi_connection, _connection_record):
         cursor = dbapi_connection.cursor()
         cursor.execute("PRAGMA foreign_keys=ON")
         cursor.close()
@@ -47,7 +47,7 @@ def get_db() -> Generator[Session, None, None]:
 
 
 def init_db() -> None:
-    import app.models  # noqa: F401  ensure models are imported
+    import app.models  # noqa: F401
 
     Base.metadata.create_all(bind=engine)
 

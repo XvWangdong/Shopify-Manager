@@ -5,6 +5,7 @@
 > 依据：`./implementation-design.md`（v1.1）、`./api-design.md`、`./data-model-design.md`
 > 目标：按纵向切片交付可运行的商品域后端（API + 服务 + 数据模型 + 本地适配器/Agent 工具/子图流程 + 自动化测试）。
 > 当前实现约定：本地/测试默认 SQLite（`DATABASE_URL=sqlite:///./product.db`），生产通过 `DATABASE_URL` 切 PostgreSQL（可选 `PRODUCT_DB_SCHEMA`）；外部平台/LLM/抓取/ComfyUI/Agent 运行时先提供可替换的本地适配器（stub），接口契约与设计文档一致。
+> 进度说明：本文件为初始开发拆分参考；**当前进度以 `steps/status.md` 与 `steps/*/tasks.md` 的勾选为准**（步骤 00–04 已完成，步骤 05 前端接入未开始）。
 
 ---
 

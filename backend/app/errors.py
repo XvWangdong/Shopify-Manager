@@ -4,13 +4,7 @@ from typing import Any
 
 
 class DomainError(Exception):
-    def __init__(
-        self,
-        code: str,
-        message: str,
-        http_status: int = 400,
-        details: Any | None = None,
-    ) -> None:
+    def __init__(self, code: str, message: str, http_status: int = 400, details: Any | None = None) -> None:
         super().__init__(message)
         self.code = code
         self.message = message

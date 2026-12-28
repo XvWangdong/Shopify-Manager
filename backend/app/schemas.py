@@ -198,17 +198,13 @@ class MediaGenParams(InputModel):
     reference_images: list[ReferenceImage] = Field(default_factory=list)
     reference_usage: Literal["subject_fidelity", "appearance_composition", "style_transfer"] = "subject_fidelity"
     reference_strength: Decimal = Field(default=Decimal("0.65"), ge=0, le=1)
-    style_preset: Literal[
-        "real_scene", "minimal_studio", "premium", "ugc_mobile", "infographic", "holiday_promo"
-    ] = "real_scene"
+    style_preset: Literal["real_scene", "minimal_studio", "premium", "ugc_mobile", "infographic", "holiday_promo"] = "real_scene"
     style_extra: str | None = None
     avoid_elements: list[str] = Field(default_factory=list)
     background_type: Literal["solid", "scene", "gradient", "transparent", "keep_original"] = "scene"
     background_color: str | None = None
     background_scene: str | None = None
-    composition: Literal[
-        "center_whitespace", "image_left_text_right", "image_right_text_left", "full_bleed"
-    ] = "center_whitespace"
+    composition: Literal["center_whitespace", "image_left_text_right", "image_right_text_left", "full_bleed"] = "center_whitespace"
     asset_type: Literal["image", "video"] = "image"
     aspect_ratio: str = "1:1"
     resolution: int = Field(default=1536, ge=256, le=4096)
@@ -227,14 +223,14 @@ class MediaGenParams(InputModel):
         return value
 
 
+class MediaTaskCreate(MediaGenParams):
+    pass
+
+
 class MediaDraftCreate(InputModel):
     spu_id: str
     store_id: str | None = None
     params: dict[str, Any] = Field(default_factory=dict)
-
-
-class MediaTaskCreate(MediaGenParams):
-    draft_id: str | None = None
 
 
 class MediaSelectRequest(InputModel):

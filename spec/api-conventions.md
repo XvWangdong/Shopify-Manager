@@ -10,8 +10,8 @@
 
 ## 1. 范围与原则
 
-- 7 个业务域各占一个 PostgreSQL schema：`product`、`marketing`、`trade`、`service`、`finance`、`intelligence`、`platform`；Agent 运行时独立使用 `agent` schema（不计入 7 域）。
-- 域名即 API 前缀：`/api/v1/{domain}/...`；工作台聚合使用 `/api/v1/workbench/...`；Agent 使用 `/api/v1/agent/...`；登录认证使用 `/api/v1/auth/...`。
+- 7 个业务域各占一个 PostgreSQL schema：`product`、`marketing`、`trade`、`service`、`finance`、`intelligence`、`platform`；另设**全域共享底座** `shared` schema（非业务域，见 `spec/domains/shared/data-model-design.md`）；Agent 运行时独立使用 `agent` schema（不计入 7 域）。
+- 域名即 API 前缀：`/api/v1/{domain}/...`；共享底座使用 `/api/v1/shared/...`（见 `spec/domains/shared/api-design.md`）；工作台聚合使用 `/api/v1/workbench/...`；Agent 使用 `/api/v1/agent/...`；登录认证使用 `/api/v1/auth/...`。
 - 一域一 schema；跨 schema 禁止直接 JOIN/写入，跨域只通过领域 API、领域事件或只读模型。
 - 所有写操作必须携带用户身份 + 站点范围校验；后端强制校验，不信任前端传参；越权返回 `403` 并写审计。
 - 金额/费率禁止浮点误差：数据库用 `numeric`，API JSON 用十进制字符串。
@@ -94,14 +94,14 @@
 
 - HTTP 状态码与 `code` 同时表达语义：`400 VALIDATION_ERROR`、`401 UNAUTHENTICATED`、`403 FORBIDDEN`/`SITE_SCOPE_DENIED`、`404 *_NOT_FOUND`、`409 VERSION_CONFLICT`/`IDEMPOTENCY_CONFLICT`/`DUPLICATE_RESOURCE`、`422 BUSINESS_RULE_VIOLATION`（如 `PRODUCT_DD_NOT_COMPLETED`、`INSUFFICIENT_STOCK`、`APPROVAL_REQUIRED`）、`429 RATE_LIMITED`、`500 INTERNAL_ERROR`、`503 DEPENDENCY_UNAVAILABLE`。
 - 校验错误 `details` 固定为 `[{field, reason, message}]`；业务规则错误可用 `details: { current_status, allowed_statuses }`。
-- 领域错误码以域前缀命名：`PRODUCT_*`、`MARKETING_*`、`TRADE_*`、`SERVICE_*`、`FINANCE_*`、`INTELLIGENCE_*`、`PLATFORM_*`、`AGENT_*`；登录认证 BFF 使用 `AUTH_*` 前缀（如 `AUTH_INVALID_CREDENTIALS`、`AUTH_MFA_REQUIRED`），`SESSION_EXPIRED` 为会话过期保留码。通用码：`VALIDATION_ERROR`、`UNAUTHENTICATED`、`FORBIDDEN`、`SITE_SCOPE_DENIED`、`NOT_FOUND`、`VERSION_CONFLICT`、`RATE_LIMITED`、`INTERNAL_ERROR`。
+- 领域错误码以域前缀命名：`PRODUCT_*`、`MARKETING_*`、`TRADE_*`、`SERVICE_*`、`FINANCE_*`、`INTELLIGENCE_*`、`PLATFORM_*`、`AGENT_*`；共享底座使用 `SHARED_*` 前缀（见 `spec/domains/shared/api-design.md` §9）；登录认证 BFF 使用 `AUTH_*` 前缀（如 `AUTH_INVALID_CREDENTIALS`、`AUTH_MFA_REQUIRED`），`SESSION_EXPIRED` 为会话过期保留码。通用码：`VALIDATION_ERROR`、`UNAUTHENTICATED`、`FORBIDDEN`、`SITE_SCOPE_DENIED`、`NOT_FOUND`、`VERSION_CONFLICT`、`RATE_LIMITED`、`INTERNAL_ERROR`。
 
 ### 2.3 写接口动作命名
 
 - 资源 CRUD 用标准 REST：`GET/POST/PATCH/DELETE /resources`、`GET/PATCH /resources/{id}`。
 - 状态迁移/非 CRUD 命令用子动作：`POST /resources/{id}/actions/{action}`；批量用 `POST /resources/actions/{action}`（body 带 `ids`/筛选快照，响应 `results: [{id, ok, code, message, data?}]`）。
 - 列表导出：`POST /api/v1/platform/exports`（body：`report_type`、`format`、`filters`）；返回 `202 { task_id }`，完成后给 `file_id` 下载；小数据导出也可 `GET /resources/export?...` 返回下载任务。
-- 文件上传：先 `POST /api/v1/platform/files/presign` 取预签名 URL 直传对象存储，再 `POST /api/v1/platform/files/complete`；小文件可用 `POST /api/v1/platform/files`（multipart）。业务域只存 `file_id`/`object_ref`，不持有本地路径。
+- 文件上传：目标态先 `POST /api/v1/shared/files/presign` 取预签名 URL 直传对象存储，再 `POST /api/v1/shared/files/complete`；小文件可用 `POST /api/v1/shared/files`（multipart），详见 `spec/domains/shared/api-design.md` §4.3。业务域只存 `file_id`/`object_ref`，不持有本地路径；过渡期 `/api/v1/platform/files/*` 保留别名转发。
 - 所有动作写接口记录审计：谁、何时、对什么、做了什么、结果、来源 IP/request_id/agent_run_id（如有）。
 
 ### 2.4 幂等与外部调用
@@ -172,6 +172,7 @@
 - 消费者以 `event_id` 或 `idempotency_key` 幂等；处理失败进 DLQ 并可重放。
 - 事件 payload 只带 ID 与必要摘要，不携带密钥/PII 全量；需要明细由消费者回查域 API。
 - 领域事件不代替同步查询；前端所需页面数据走 REST/SSE，异步副作用走事件。
+- 事件底座（目标态）：Outbox/Inbox 统一存储于 `shared.outbox_event` / `shared.inbox_event`，事件契约注册于 `shared.event_contract`（见 `spec/domains/shared/data-model-design.md` §3.6）；信封可选带 `schema_version`（默认 1）以对应契约版本；具体 Relay/消费/重试契约见 `spec/domains/shared/api-design.md` §6。
 
 ### 3.2 跨域事件清单（首版，随实现补充 schema）
 
@@ -299,6 +300,7 @@
 | `/login`、`/forgot-password`、`/reset-password`、`/auth/callback`、`/mfa`、`/first-login` | 登录认证 | platform.auth | `/api/v1/auth` |
 | `/platform-*` | 连接 / 用户与权限 / 审批中心 / 调度 / 迁移 / Skill | platform | `/api/v1/platform` |
 | `/agent-copilot` | Agent 副驾驶 | agent | `/api/v1/agent` |
+| 无独立页面（全局启动/上传/管理） | 共享底座：站点/字典/文件/审计/事件运维 | shared（非业务域） | `/api/v1/shared` |
 
 > 说明：前端原型路由中 `product-*`、`marketing-*` 等由 `frontend/src/data.ts` 定义；站点标识在前端展示为 `S01/S02/S03`，API 中 `store_id` 使用 UUID，页面展示 `store_code` 字段映射。
 
