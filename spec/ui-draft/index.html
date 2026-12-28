@@ -384,6 +384,29 @@
   @media(max-width:1180px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.grid-2,.layout-split,.form-grid,.approval,.mg-grid,.mg-two,.mg-three,.sel-split,.sel-dd-grid{grid-template-columns:1fr}.inbox{grid-template-columns:240px minmax(0,1fr)}.sel-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.sel-source-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.sel-form-grid{grid-template-columns:1fr}}
   @media(max-width:900px){.catalog{width:64px;flex-basis:64px}.brand div:last-child,.cat-group-head span:not(.chev),.cat-item span,.cat-foot a{display:none}.cat-tools{display:none}.content{padding:12px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media(max-width:760px){.mg-ref-grid,.mg-style-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sel-kpis,.sel-calc{grid-template-columns:repeat(2,minmax(0,1fr))}.sel-summary{grid-template-columns:1fr}}
+  .login-wrap{min-height:calc(100vh - 150px);display:flex;align-items:center;justify-content:center;padding:24px 12px;background:radial-gradient(circle at top left,#eef4ff,transparent 42%),linear-gradient(180deg,#f8fafc,#f1f5f9);border:1px solid var(--border);border-radius:12px}
+  .login-card{width:420px;max-width:100%;background:#fff;border:1px solid var(--border);border-radius:14px;box-shadow:0 18px 48px rgba(15,27,45,.12);padding:28px 28px 22px}
+  .login-brand{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+  .login-brand .brand-mark{width:40px;height:40px;border-radius:10px;font-size:15px}
+  .login-brand b{display:block;font-size:14px;line-height:1.35}
+  .login-brand span{display:block;color:var(--text-2);font-size:11px;margin-top:2px}
+  .login-card h2{margin:0 0 4px;font-size:20px;letter-spacing:-.01em}
+  .login-card .login-sub{margin:0 0 18px;color:var(--text-2);font-size:12px;line-height:1.6}
+  .login-field{display:block;margin-bottom:12px}
+  .login-field span{display:block;font-size:12px;color:var(--text-2);margin-bottom:6px}
+  .login-field input{width:100%;height:38px;border:1px solid var(--border);border-radius:8px;padding:0 11px;font:inherit;font-size:13px;color:var(--text);background:#fff;outline:none;transition:border-color .15s,box-shadow .15s}
+  .login-field input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(47,107,255,.12)}
+  .login-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 16px;font-size:11.5px;color:var(--text-2)}
+  .login-row label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+  .login-row a{color:#1d4ed8;text-decoration:none}
+  .login-row a:hover{text-decoration:underline}
+  .login-btn{width:100%;height:38px;justify-content:center;font-size:13px}
+  .login-divider{display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--text-2);font-size:11px}
+  .login-divider:before,.login-divider:after{content:"";flex:1;height:1px;background:var(--border)}
+  .login-sso{width:100%;height:38px;justify-content:center;font-size:12.5px}
+  .login-note{margin-top:16px;padding:10px 11px;border-radius:8px;background:#f8fafc;border:1px solid #e8eef6;color:var(--text-2);font-size:10.5px;line-height:1.65}
+  .login-msg{min-height:18px;margin-top:10px;font-size:11.5px;color:var(--danger)}
+  .login-msg.ok{color:var(--success)}
 </style>
 </head>
 <body>
@@ -595,6 +618,7 @@ const PAGES = [
     rows:[['GMV','v1.2','数据组','站点/期间','生效','11-18'],['净利润','v1.2','财务','站点/期间','生效','11-18'],['广告费','v1.1','营销','站点/平台','生效','11-10'],['提成','v1.2','财务','运营/期间','草稿','11-18']],
     side:{title:'指标详情',items:[['指标','净利润'],['定义','销售额 - 广告费 - 成本 - 物流 - 退款'],['版本','v1.2'],['owner','财务'],['权限','按站点'],['血缘','订单/广告/成本/退款']],actions:['查看血缘','发布版本']}
   },
+  { id:'platform-login', domain:'平台', group:'登录认证', name:'登录页', type:'login', desc:'账号密码 / SSO 登录 · 忘记密码 · 失败提示 · 登录审计（登录前不加载业务数据与 Agent）', actions:[] },
   { id:'platform-connections', domain:'平台', name:'连接', type:'list', desc:'Shopify / 广告 / 物流 / 邮件连接', actions:['新增连接','批量同步'],
     filters:['平台','状态'],
     columns:['平台','店铺','状态','最后同步','错误'],
@@ -679,6 +703,7 @@ const PRD_MAP = {
   'data-funnel':'F14 · P0',
   'data-semantic':'F16 · P1',
   'data-semantic-layer':'F16 · P1',
+  'platform-login':'F15 · P0',
   'platform-connections':'F15 · P0',
   'platform-users':'F15 · P0',
   'platform-approvals':'F15 · P0',
@@ -3399,6 +3424,52 @@ function renderMarketingEmail(p){
   </div>`;
 }
 
+function renderLogin(p){
+  return `<div class="login-wrap">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-mark">E</div>
+        <div><b>Shopify 管理后台</b><span>独立站 ERP · 登录认证</span></div>
+      </div>
+      <h2>登录</h2>
+      <p class="login-sub">使用公司账号登录，支持账号密码或 SSO / 企业账号。</p>
+      <label class="login-field"><span>账号</span><input id="loginAccount" placeholder="邮箱 / 用户名" autocomplete="username" /></label>
+      <label class="login-field"><span>密码</span><input id="loginPassword" type="password" placeholder="请输入密码" autocomplete="current-password" /></label>
+      <div class="login-row">
+        <label><input type="checkbox" id="loginRemember" /> 记住我</label>
+        <a href="javascript:void(0)" onclick="loginForgot()">忘记密码？</a>
+      </div>
+      <button class="btn btn-primary login-btn" onclick="loginDemo('password')">登录</button>
+      <div class="login-divider">或</div>
+      <button class="btn login-sso" onclick="loginDemo('sso')">使用 SSO / 企业账号登录</button>
+      <div class="login-msg" id="loginMsg"></div>
+      <div class="login-note">
+        登录规则：未登录访问业务页将重定向到登录页；登录成功后回到原页面；失败/禁用账号统一提示；登录与登出写入审计；登录前不加载业务数据与 Agent 能力。
+      </div>
+    </div>
+  </div>`;
+}
+function loginForgot(){
+  const msg = document.getElementById('loginMsg');
+  if (msg) { msg.className = 'login-msg ok'; msg.textContent = '已跳转忘记密码流程（原型演示）：输入邮箱发送重置链接。'; }
+}
+function loginDemo(mode){
+  const account = document.getElementById('loginAccount');
+  const password = document.getElementById('loginPassword');
+  const msg = document.getElementById('loginMsg');
+  if (mode === 'sso') {
+    if (msg) { msg.className = 'login-msg ok'; msg.textContent = '正在跳转 SSO / OIDC 登录（原型演示）…'; }
+    setTimeout(()=>selectPage('workbench'), 700);
+    return;
+  }
+  if (!account || !password || !account.value.trim() || !password.value.trim()) {
+    if (msg) { msg.className = 'login-msg'; msg.textContent = '请输入账号和密码（原型演示：账号或密码错误时统一提示，不区分账号是否存在）。'; }
+    return;
+  }
+  if (msg) { msg.className = 'login-msg ok'; msg.textContent = '登录成功（原型演示）：正在进入工作台…'; }
+  setTimeout(()=>selectPage('workbench'), 700);
+}
+
 function render(p){
   switch(p.type){
     case 'dashboard': return renderDashboard(p);
@@ -3422,6 +3493,7 @@ function render(p){
     case 'marketing-ads': return renderMarketingAds(p);
     case 'marketing-review': return renderMarketingReview(p);
     case 'marketing-email': return renderMarketingEmail(p);
+    case 'login': return renderLogin(p);
     default: return renderList(p);
   }
 }
