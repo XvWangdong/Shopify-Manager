@@ -38,11 +38,13 @@ def test_alembic_ini_and_migrations_exist():
     shared_baseline = _load_migration("0003_shared_baseline.py")
     shared_rls = _load_migration("0004_shared_rls.py")
     shared_contracts = _load_migration("0005_shared_event_contracts_seed.py")
+    widen_columns = _load_migration("0006_widen_product_varchar_columns.py")
     assert callable(baseline.upgrade) and callable(baseline.downgrade)
     assert callable(rls.upgrade) and callable(rls.downgrade)
     assert callable(shared_baseline.upgrade) and callable(shared_baseline.downgrade)
     assert callable(shared_rls.upgrade) and callable(shared_rls.downgrade)
     assert callable(shared_contracts.upgrade) and callable(shared_contracts.downgrade)
+    assert callable(widen_columns.upgrade) and callable(widen_columns.downgrade)
     assert baseline.revision == "0001_initial_product"
     assert baseline.down_revision is None
     assert rls.revision == "0002_product_rls"
@@ -53,6 +55,8 @@ def test_alembic_ini_and_migrations_exist():
     assert shared_rls.down_revision == shared_baseline.revision
     assert shared_contracts.revision == "0005_shared_event_contracts_seed"
     assert shared_contracts.down_revision == shared_rls.revision
+    assert widen_columns.revision == "0006_widen_product_varchar_columns"
+    assert widen_columns.down_revision == shared_contracts.revision
 
     baseline_src = (VERSIONS_DIR / "0001_initial_product.py").read_text(encoding="utf-8")
     assert "import app.models" in baseline_src
@@ -104,7 +108,7 @@ def test_alembic_upgrade_sqlite(tmp_path, monkeypatch):
         } <= tables
         with engine.connect() as conn:
             version = conn.exec_driver_sql("SELECT version_num FROM alembic_version").scalar_one()
-            assert version == "0005_shared_event_contracts_seed"
+            assert version == "0006_widen_product_varchar_columns"
             dict_types = conn.exec_driver_sql("SELECT COUNT(*) FROM dictionary_type").scalar_one()
             assert dict_types == 6
             contracts = conn.exec_driver_sql(
@@ -126,6 +130,16 @@ def test_alembic_upgrade_sqlite(tmp_path, monkeypatch):
         assert "outbox_event" not in tables
     finally:
         engine.dispose()
+
+
+def test_product_varchar_columns_fit_valid_values():
+    from app.models import CrawlTask, CrawlTemplate, Listing, ListingPublishRecord
+
+    assert CrawlTask.__table__.c.dedupe_scope.type.length >= len("candidate_pool_and_batch")
+    assert CrawlTemplate.__table__.c.dedupe_scope.type.length >= len("candidate_pool_and_batch")
+    assert Listing.__table__.c.status.type.length >= len("awaiting_approval")
+    assert Listing.__table__.c.previous_status.type.length >= len("awaiting_approval")
+    assert ListingPublishRecord.__table__.c.status.type.length >= len("awaiting_approval")
 
 
 def test_rls_sql_contains_policies():

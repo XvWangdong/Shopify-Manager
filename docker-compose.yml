@@ -104,6 +104,8 @@ services:
     environment:
       <<: *backend-env
       RUN_MIGRATIONS: "false"
+    healthcheck:
+      disable: true
     depends_on:
       backend:
         condition: service_healthy
@@ -131,6 +133,8 @@ services:
     environment:
       <<: *backend-env
       RUN_MIGRATIONS: "false"
+    healthcheck:
+      disable: true
     depends_on:
       backend:
         condition: service_healthy

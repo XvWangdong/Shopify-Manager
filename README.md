@@ -198,6 +198,7 @@ npm run typecheck
 | `versions/0003_shared_baseline.py` | 共享底座基线：`shared` 12 张表 + 字典/编号序列 seed |
 | `versions/0004_shared_rls.py` | 共享底座 PostgreSQL RLS 策略迁移 |
 | `versions/0005_shared_event_contracts_seed.py` | 幂等 seed 5 条 `shared.*` 事件契约 |
+| `versions/0006_widen_product_varchar_columns.py` | PostgreSQL 加宽商品域字段：抓取去重范围（VARCHAR(32)）与 Listing/发布记录状态（VARCHAR(24)） |
 
 ### backend/tests/（后端测试）
 
@@ -211,7 +212,7 @@ npm run typecheck
 | `test_agent.py` | Agent 工具网关、人工确认、路由与 AI 接口测试 |
 | `test_langgraph.py` | LangGraph 状态图、中断/恢复流程测试 |
 | `test_agent_api.py` | Agent API 测试：直接运行、SSE 事件流、中断恢复、取消与幂等 |
-| `test_infra.py` | 基础设施测试：Alembic 迁移（head=`0005`）、RLS 策略 SQL、检查点工厂 |
+| `test_infra.py` | 基础设施测试：Alembic 迁移（head=`0006`）、字段长度与 RLS 策略 SQL、检查点工厂 |
 | `test_outbox_celery.py` | Outbox 事件分发与 Celery 任务测试 |
 | `test_shared_foundation.py` | 共享底座模型/约束/seed/初始化测试 |
 | `test_shared_kernel.py` | 共享内核：权限/RLS 上下文、审计、幂等、编号、Outbox 写入测试 |
