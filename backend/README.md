@@ -40,10 +40,15 @@ uv run pytest -q
 - `app/`：应用代码（入口、配置、数据库、鉴权、模型、路由、服务、适配器、Agent、工具、事件、Worker），详见 `app/README.md`
 - `alembic/`：数据库迁移脚本与说明，详见 `alembic/README.md`；根目录 `alembic.ini` 为 Alembic 配置
 - `tests/`：pytest 单元/集成/Agent/基础设施测试，详见 `tests/README.md`
+- `Dockerfile`：后端容器镜像（Python 3.12-slim + uv 依赖 + curl 健康检查；默认启动 uvicorn）
+- `docker-entrypoint.sh`：容器入口脚本，默认先执行 `alembic upgrade head`（`RUN_MIGRATIONS=false` 可跳过）
+- `.dockerignore`：Docker 构建忽略文件
 - `pyproject.toml`：依赖与 pytest 配置（FastAPI、SQLAlchemy、LangGraph、Celery、Alembic 等）
 - `uv.lock`：依赖版本锁定文件
 - `.gitignore`：忽略虚拟环境、缓存、SQLite 数据库文件、`.env`
 - `product.db`：本地运行生成的 SQLite 数据库（不提交）
+
+Docker/CI/CD 部署方式见仓库根目录 `../DEPLOYMENT.md`。
 
 ## 常用环境变量
 

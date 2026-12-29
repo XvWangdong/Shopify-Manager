@@ -1,0 +1,15 @@
+.git
+.venv
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+.mypy_cache
+.ruff_cache
+*.db
+*.sqlite3
+.env
+.env.*
+shared_storage
+tests
+temp

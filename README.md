@@ -31,10 +31,15 @@ npm run typecheck
 |---|---|
 | `README.md` | 本文件：项目总览和每个文件的用途说明 |
 | `AGENTS.md` | 给 AI 编程助手看的仓库规则（如“每新建文件夹要补 README”） |
+| `DEPLOYMENT.md` | 部署与 CI/CD 说明：GitHub Actions → WSL self-hosted runner → Docker Compose（含 Secrets/Variables、回滚与运维命令） |
+| `docker-compose.yml` | 生产/部署编排：PostgreSQL、RabbitMQ、backend、Celery worker/beat、frontend（Nginx 反向代理） |
+| `.env.prod.example` | 部署环境变量示例（复制为 `.env`；不提交真实密钥） |
+| `.github/` | GitHub Actions 工作流（`workflows/ci-cd.yml`：测试 → 构建推送 GHCR → WSL Docker 部署） |
+| `.gitignore` | 忽略环境变量、虚拟环境、构建产物、日志、本地数据库等 |
 | `pyproject.toml` | 仓库根目录的 Python 项目占位声明（实际依赖在 `backend/pyproject.toml`） |
 | `uv.lock` | 根目录的 uv 依赖锁定文件 |
-| `backend/` | 后端代码（FastAPI 服务、业务逻辑、Agent、测试） |
-| `frontend/` | 前端代码（管理后台页面与组件） |
+| `backend/` | 后端代码（FastAPI 服务、业务逻辑、Agent、测试、Dockerfile） |
+| `frontend/` | 前端代码（管理后台页面与组件、Dockerfile、Nginx 配置） |
 | `spec/` | 需求与设计文档（PRD、数据模型、API 设计、UI 原型等） |
 | `temp/` | 临时调试脚本和本地运行日志，不属于正式代码 |
 | `.idea/` | PyCharm 本地工程配置，不提交 |
@@ -54,6 +59,9 @@ npm run typecheck
 | `pyproject.toml` | 后端依赖与配置（FastAPI、SQLAlchemy、LangGraph、Celery、Alembic、pytest 等） |
 | `alembic.ini` | Alembic 数据库迁移配置 |
 | `uv.lock` | 后端依赖版本锁定文件 |
+| `Dockerfile` | 后端容器镜像（Python 3.12 + uv 依赖 + curl 健康检查；默认 `uvicorn` 启动） |
+| `docker-entrypoint.sh` | 容器启动入口：默认执行 `alembic upgrade head` 后启动命令（`RUN_MIGRATIONS=false` 可跳过） |
+| `.dockerignore` | 后端镜像构建忽略列表 |
 | `.gitignore` | 忽略虚拟环境、缓存、数据库文件、`.env` |
 | `product.db` | 本地运行自动生成的 SQLite 数据库文件（不入库） |
 
@@ -224,7 +232,10 @@ npm run typecheck
 | `package.json` | 依赖与脚本（dev/build/typecheck/test 等） |
 | `package-lock.json` | npm 依赖锁定文件 |
 | `tsconfig.json` | TypeScript 编译配置 |
-| `vite.config.ts` | Vite 开发/构建配置，含 Vitest 测试配置 |
+| `vite.config.ts` | Vite 开发/构建配置，含 Vitest 测试配置与 `/api` 开发代理 |
+| `Dockerfile` | 前端多阶段镜像（Node 22 构建 → Nginx 1.27 托管 `dist/`） |
+| `nginx.conf` | Nginx 配置：SPA 回退、`/api/` 与 `/healthz` 反向代理到 `backend:8000`（SSE 关闭缓冲） |
+| `.dockerignore` | 前端镜像构建忽略列表 |
 | `index.html` | 前端页面入口 HTML |
 | `.gitignore` | 忽略 `node_modules/`、`dist/`、`coverage/` |
 
@@ -233,6 +244,7 @@ npm run typecheck
 | 文件 | 作用 |
 |---|---|
 | `README.md` | 源码目录说明 |
+| `api/product.ts` | 商品域真实 API 客户端（统一信封、错误、幂等键、站点/文件上传接口），目录说明见 `api/README.md` |
 | `main.tsx` | React 应用挂载入口 |
 | `App.tsx` | 路由与布局：把 URL 映射到各页面组件 |
 | `components.tsx` | 公共外壳与通用页面模板（列表、详情、编辑、向导、收件箱、审批、对话、状态标签等） |
@@ -245,8 +257,8 @@ npm run typecheck
 | 文件 | 作用 |
 |---|---|
 | `README.md` | 页面目录说明 |
+| `product/` | 商品域真实 API 页面（抓取/候选/尽调/商品库/详情页/素材/上架），详见 `product/README.md` |
 | `workbench.tsx` | 工作台首页 |
-| `product.tsx` | 产品域页面（选品抓取、候选品、尽调、产品库、内容、素材、上架） |
 | `marketing.tsx` | 营销域页面（广告、竞品参考、邮件营销等） |
 | `trade.tsx` | 交易域页面（订单、采购、库存、合约、售后等） |
 | `service.tsx` | 客服域页面（会话、工单、客户 360） |
@@ -263,6 +275,7 @@ npm run typecheck
 | `README.md` | 测试目录说明 |
 | `setup.ts` | 测试环境初始化（jest-dom、cleanup、浏览器 API mock） |
 | `app.test.tsx` | 冒烟测试：路由、状态标签、列表页、向导页交互 |
+| `product.test.tsx` | 商品域 API 客户端与抓取页真实接口测试 |
 
 ---
 

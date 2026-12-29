@@ -12,7 +12,10 @@
 - `package.json`：依赖与脚本（dev/build/preview/typecheck/test/test:watch/test:coverage）
 - `package-lock.json`：npm 依赖版本锁定文件
 - `tsconfig.json`：TypeScript 编译配置
-- `vite.config.ts`：Vite 开发/构建配置，含 Vitest 测试配置（jsdom、setup 文件）
+- `vite.config.ts`：Vite 开发/构建配置，含 Vitest 测试配置（jsdom、setup 文件）与 `/api` 开发代理
+- `Dockerfile`：前端多阶段容器镜像（Node 22 构建 → Nginx 1.27 托管 `dist/`）
+- `nginx.conf`：Nginx 配置（SPA 回退、`/api/` 与 `/healthz` 反向代理到 `backend:8000`、SSE 关闭缓冲）
+- `.dockerignore`：Docker 构建忽略文件
 - `index.html`：Vite 入口 HTML 与页面标题
 - `.gitignore`：忽略 `node_modules/`、`dist/`、`coverage/`
 

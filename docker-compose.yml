@@ -1,0 +1,154 @@
+name: shopify-manager
+
+x-backend-env: &backend-env
+  APP_ENV: ${APP_ENV:-production}
+  DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-shopify}:${POSTGRES_PASSWORD:-shopify}@postgres:5432/${POSTGRES_DB:-shopify_manager}
+  PRODUCT_DB_SCHEMA: ${PRODUCT_DB_SCHEMA:-product}
+  SHARED_DB_SCHEMA: ${SHARED_DB_SCHEMA:-shared}
+  INLINE_TASKS: "false"
+  CELERY_BROKER_URL: amqp://${RABBITMQ_DEFAULT_USER:-shopify}:${RABBITMQ_DEFAULT_PASS:-shopify}@rabbitmq:5672//
+  CELERY_RESULT_BACKEND: ${CELERY_RESULT_BACKEND:-rpc://}
+  SHARED_EVENT_BROKER_URL: amqp://${RABBITMQ_DEFAULT_USER:-shopify}:${RABBITMQ_DEFAULT_PASS:-shopify}@rabbitmq:5672//
+  SHARED_EVENT_BROKER_EXCHANGE: ${SHARED_EVENT_BROKER_EXCHANGE:-shared.events}
+  SHARED_EVENT_PUBLISH_URL: ${SHARED_EVENT_PUBLISH_URL:-}
+  SHARED_STORAGE_PROVIDER: ${SHARED_STORAGE_PROVIDER:-local}
+  SHARED_STORAGE_DIR: /app/shared_storage
+  SHARED_STORAGE_BUCKET: ${SHARED_STORAGE_BUCKET:-shared}
+  SHARED_STORAGE_REGION: ${SHARED_STORAGE_REGION:-}
+  SHARED_STORAGE_ENDPOINT_URL: ${SHARED_STORAGE_ENDPOINT_URL:-}
+  SHARED_STORAGE_ACCESS_KEY: ${SHARED_STORAGE_ACCESS_KEY:-}
+  SHARED_STORAGE_SECRET_KEY: ${SHARED_STORAGE_SECRET_KEY:-}
+  SHARED_STORAGE_FORCE_PATH_STYLE: ${SHARED_STORAGE_FORCE_PATH_STYLE:-false}
+  SHARED_INTERNAL_TOKEN: ${SHARED_INTERNAL_TOKEN:-}
+  DEV_AUTH: ${DEV_AUTH:-false}
+  LLM_STUB: ${LLM_STUB:-true}
+  DEFAULT_SITE_IDS: ${DEFAULT_SITE_IDS:-}
+  SHARED_RETENTION_OUTBOX_PUBLISHED_DAYS: ${SHARED_RETENTION_OUTBOX_PUBLISHED_DAYS:-14}
+  SHARED_RETENTION_OUTBOX_DEAD_DAYS: ${SHARED_RETENTION_OUTBOX_DEAD_DAYS:-90}
+  SHARED_RETENTION_INBOX_DAYS: ${SHARED_RETENTION_INBOX_DAYS:-60}
+  SHARED_RETENTION_INBOX_DEAD_DAYS: ${SHARED_RETENTION_INBOX_DEAD_DAYS:-90}
+  SHARED_RETENTION_FILE_DELETED_DAYS: ${SHARED_RETENTION_FILE_DELETED_DAYS:-7}
+  LANGGRAPH_POSTGRES_CHECKPOINTER: ${LANGGRAPH_POSTGRES_CHECKPOINTER:-false}
+  LANGGRAPH_CHECKPOINTER_SCHEMA: ${LANGGRAPH_CHECKPOINTER_SCHEMA:-}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-shopify}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-shopify}
+      POSTGRES_DB: ${POSTGRES_DB:-shopify_manager}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-shopify} -d ${POSTGRES_DB:-shopify_manager}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:-shopify}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:-shopify}
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD-SHELL", "rabbitmq-diagnostics -q ping"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+      start_period: 20s
+
+  backend:
+    build:
+      context: ./backend
+    image: ${BACKEND_IMAGE:-shopify-manager-backend:local}
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      <<: *backend-env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    volumes:
+      - shared_storage:/app/shared_storage
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8000/healthz"]
+      interval: 20s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  worker:
+    build:
+      context: ./backend
+    image: ${BACKEND_IMAGE:-shopify-manager-backend:local}
+    restart: unless-stopped
+    command:
+      - celery
+      - -A
+      - app.workers.celery_app:celery_app
+      - worker
+      - -l
+      - info
+      - -Q
+      - shared.events,shared.maintenance,product.crawl,product.media,product.listing,product.maintenance
+    env_file:
+      - .env
+    environment:
+      <<: *backend-env
+      RUN_MIGRATIONS: "false"
+    depends_on:
+      backend:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    volumes:
+      - shared_storage:/app/shared_storage
+
+  beat:
+    build:
+      context: ./backend
+    image: ${BACKEND_IMAGE:-shopify-manager-backend:local}
+    restart: unless-stopped
+    command:
+      - celery
+      - -A
+      - app.workers.celery_app:celery_app
+      - beat
+      - -l
+      - info
+      - --schedule
+      - /tmp/celerybeat-schedule
+    env_file:
+      - .env
+    environment:
+      <<: *backend-env
+      RUN_MIGRATIONS: "false"
+    depends_on:
+      backend:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+    image: ${FRONTEND_IMAGE:-shopify-manager-frontend:local}
+    restart: unless-stopped
+    ports:
+      - "${BIND_HOST:-127.0.0.1}:${FRONTEND_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  rabbitmq_data:
+  shared_storage:
