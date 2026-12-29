@@ -1,4 +1,4 @@
-# backend
+﻿# backend
 
 Shopify 管理后台（产品域）后端：基于 Python 3.12、FastAPI、Pydantic v2、SQLAlchemy 2，使用 `uv` 管理依赖。本地默认使用 SQLite，生产目标为 PostgreSQL。
 
@@ -18,7 +18,7 @@ uv run pytest -q
 - 共享底座过渡别名（带 `Deprecation: true` 响应头，后续下线）：`GET /api/v1/platform/stores`、`/api/v1/platform/files/*`、`GET /api/v1/platform/audit-logs`
 - Agent API 前缀：`/api/v1/agent`（发起运行、查询、恢复、取消、SSE 事件；事件带递增 `id`，支持 `Last-Event-ID` / `last_event_id` 断线补发）
 - 统一响应信封：`{code, message, data, request_id, trace_id}`；校验失败返回 `400 VALIDATION_ERROR`
-- 数据库迁移：`uv run alembic upgrade head`（当前 head：`0006_widen_product_varchar_columns`，目录说明见 `alembic/README.md`）
+- 数据库迁移：`uv run alembic upgrade head`（当前 head：`0006_widen_product_columns`，目录说明见 `alembic/README.md`）
 
 ## 开发鉴权 Header
 

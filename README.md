@@ -198,7 +198,7 @@ npm run typecheck
 | `versions/0003_shared_baseline.py` | 共享底座基线：`shared` 12 张表 + 字典/编号序列 seed |
 | `versions/0004_shared_rls.py` | 共享底座 PostgreSQL RLS 策略迁移 |
 | `versions/0005_shared_event_contracts_seed.py` | 幂等 seed 5 条 `shared.*` 事件契约 |
-| `versions/0006_widen_product_varchar_columns.py` | PostgreSQL 加宽商品域字段：抓取去重范围（VARCHAR(32)）与 Listing/发布记录状态（VARCHAR(24)） |
+| `versions/0006_widen_product_columns.py` | PostgreSQL 加宽商品域字段：抓取去重范围（VARCHAR(32)）与 Listing/发布记录状态（VARCHAR(24)）；revision=`0006_widen_product_columns` |
 
 ### backend/tests/（后端测试）
 

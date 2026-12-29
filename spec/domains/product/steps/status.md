@@ -1,4 +1,4 @@
-# 商品域开发总进度
+﻿# 商品域开发总进度
 
 > 更新时间：2026-12-29
 > 当前状态：步骤 00–06 本地可验证能力已全部完成：后端代码、Agent 工具、LangGraph、Agent API/SSE（含 Last-Event-ID 补发）、Outbox/Celery、Alembic/RLS/Checkpointer、MCP 客户端/Tool Gateway/选品抓取接入、商品域前端接入真实 API 已落地；后端 `uv run pytest -q` = 89 passed, 2 skipped（PG 集成用例需环境）；前端 `npm run typecheck`、`npm test`（11 passed）、`npm run build` 通过；仅 T6.7 真实 PostgreSQL 实库集成与 T6.8 真实外部依赖（Keycloak/Shopify/ComfyUI/Sandbox/LiteLLM）需外部环境联调。

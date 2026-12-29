@@ -1,4 +1,4 @@
-# backend/tests
+﻿# backend/tests
 
 后端自动化测试目录，使用 `pytest` 与 FastAPI `TestClient`，共 18 个测试文件、89 个通过用例（产品域 + 共享底座 + Agent/基础设施；另有 2 个 PostgreSQL 集成用例默认跳过，设置 `SHARED_PG_TEST_URL` 后运行）。
 
@@ -13,7 +13,7 @@
 - `test_langgraph.py`：LangGraph 主图/子图、检查点与 interrupt/resume 测试
 - `test_agent_api.py`：`/api/v1/agent` 接口测试（含 SSE 事件帧 id 与 `Last-Event-ID`/`last_event_id` 补发过滤）
 - `test_mcp.py`：MCP 客户端/配置/工具测试
-- `test_infra.py`：基础设施测试（Alembic 迁移 head=`0006_widen_product_varchar_columns`、字段长度校验、共享/产品 RLS 策略 SQL、检查点工厂）
+- `test_infra.py`：基础设施测试（Alembic 迁移 head=`0006_widen_product_columns`、字段长度校验、共享/产品 RLS 策略 SQL、检查点工厂）
 - `test_outbox_celery.py`：产品域 Outbox 与 Celery 测试
 - `test_shared_foundation.py`：共享底座 12 张表/约束、`init_db`/`reset_db`、seed 幂等
 - `test_shared_kernel.py`：权限/内部鉴权/拒绝审计、审计查询、幂等生命周期、编号序列、Outbox 写入
