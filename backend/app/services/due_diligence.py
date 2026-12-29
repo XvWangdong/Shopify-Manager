@@ -354,6 +354,7 @@ def list_dd(
         item = _dd_fields(dd)
         item.update(
             {
+                "candidate": _candidate_brief(candidate),
                 "candidate_title": candidate.title,
                 "candidate_code": candidate.code,
                 "candidate_source_type": candidate.source_type,

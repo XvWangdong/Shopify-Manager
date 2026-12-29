@@ -514,7 +514,7 @@ export function DdRecordsPage({ page }: { page: PageDef }) {
               rowClassName={(r) => (r.id === current?.id ? 'ant-table-row-selected' : '')}
               columns={[
                 { title: '记录编号', dataIndex: 'code', render: (v, r: DueDiligence) => <Button type="link" size="small" style={{ padding: 0 }} onClick={(e) => { e.stopPropagation(); setSelectedId(r.id); navigate(`/product-dd-detail?id=${r.id}`); }}>{v}</Button> },
-                { title: '候选商品', render: (_: any, r: DueDiligence) => r.candidate?.title || r.candidate_id || '—' },
+                { title: '候选商品', render: (_: any, r: DueDiligence) => r.candidate?.title || r.candidate_title || r.candidate?.code || r.candidate_code || r.candidate_id || '—' },
                 { title: '潜力分', dataIndex: 'potential_score', render: (v: any) => <Tag color={v >= 80 ? 'green' : v >= 70 ? 'blue' : 'orange'}>{v ?? '—'}</Tag> },
                 { title: '预估毛利', dataIndex: 'gross_profit', render: (v: any) => money(v) },
                 { title: '建议售价', dataIndex: 'sale_price', render: (v: any, r: DueDiligence) => money(v, r.currency || 'USD') },
@@ -533,7 +533,7 @@ export function DdRecordsPage({ page }: { page: PageDef }) {
               <>
                 <Descriptions size="small" column={1} items={[
                   { key: 'code', label: '记录', children: current.code },
-                  { key: 'candidate', label: '候选', children: current.candidate?.title || current.candidate_id },
+                  { key: 'candidate', label: '候选', children: current.candidate?.title || current.candidate_title || current.candidate?.code || current.candidate_code || current.candidate_id || '-' },
                   { key: 'score', label: '潜力分', children: current.potential_score ?? '—' },
                   { key: 'gross', label: '预估毛利', children: money(current.gross_profit) },
                   { key: 'price', label: '建议售价', children: money(current.sale_price, current.currency || 'USD') },
