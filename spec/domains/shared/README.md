@@ -22,7 +22,7 @@
 
 ## 子目录
 
-当前无子目录，后续可按需补充 `design/`、`dev/` 等；新建目录需按仓库 `AGENTS.md` 补充 `README.md`。
+- `steps/`：分阶段实施计划、任务清单与进度（`steps/README.md` 阶段总览，`steps/status.md` 当前状态）；后续可按需补充 `design/`、`dev/` 等，新建目录需按仓库 `AGENTS.md` 补充 `README.md`。
 
 ## 职责范围
 
