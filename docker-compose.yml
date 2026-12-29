@@ -32,21 +32,6 @@ x-backend-env: &backend-env
   LANGGRAPH_CHECKPOINTER_SCHEMA: ${LANGGRAPH_CHECKPOINTER_SCHEMA:-}
 
 services:
-  postgres:
-    image: postgres:16-alpine
-    restart: unless-stopped
-    environment:
-      POSTGRES_USER: ${POSTGRES_USER:-shopify}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-shopify}
-      POSTGRES_DB: ${POSTGRES_DB:-shopify_manager}
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-shopify} -d ${POSTGRES_DB:-shopify_manager}"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-
   rabbitmq:
     image: rabbitmq:3.13-management-alpine
     restart: unless-stopped
@@ -72,12 +57,13 @@ services:
     environment:
       <<: *backend-env
     depends_on:
-      postgres:
-        condition: service_healthy
       rabbitmq:
         condition: service_healthy
     volumes:
       - shared_storage:/app/shared_storage
+    networks:
+      - default
+      - pg-shared
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8000/healthz"]
       interval: 20s
@@ -113,6 +99,9 @@ services:
         condition: service_healthy
     volumes:
       - shared_storage:/app/shared_storage
+    networks:
+      - default
+      - pg-shared
 
   beat:
     build:
@@ -140,6 +129,9 @@ services:
         condition: service_healthy
       rabbitmq:
         condition: service_healthy
+    networks:
+      - default
+      - pg-shared
 
   frontend:
     build:
@@ -153,6 +145,10 @@ services:
         condition: service_healthy
 
 volumes:
-  postgres_data:
   rabbitmq_data:
   shared_storage:
+
+networks:
+  pg-shared:
+    external: true
+    name: pg-shared
