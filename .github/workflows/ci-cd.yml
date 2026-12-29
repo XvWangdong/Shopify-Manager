@@ -111,7 +111,7 @@ jobs:
       && needs.backend-test.result == 'success'
       && needs.frontend-test.result == 'success'
       && (needs.docker-build-push.result == 'success' || needs.docker-build-push.result == 'skipped')
-    runs-on: [self-hosted, linux, wsl]
+    runs-on: [self-hosted, Linux, wsl]
     permissions:
       contents: read
       packages: read

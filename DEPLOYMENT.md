@@ -60,7 +60,7 @@ docker ps
 
 ## 3. 安装 GitHub Actions self-hosted runner（WSL）
 
-工作流 `deploy` job 使用标签 `self-hosted, linux, wsl` 在 WSL 中执行。
+工作流 `deploy` job 使用标签 `self-hosted, Linux, wsl` 在 WSL 中执行（`self-hosted`、`Linux`、`X64` 为 runner 默认标签，额外添加自定义标签 `wsl` 即可）。
 
 1. 打开 GitHub 仓库 → **Settings → Actions → Runners → New self-hosted runner**，选择 Linux x64，复制页面上的下载与配置命令。
 2. 在 WSL 中执行（示例，runner 版本与 token 以 GitHub 页面为准）：
@@ -73,7 +73,7 @@ mkdir -p ~/actions-runner && cd ~/actions-runner
   --token <RUNNER_TOKEN> \
   --name wsl-docker \
   --work _work \
-  --labels wsl,linux
+  --labels wsl
 ./run.sh   # 前台验证能连上 GitHub
 ```
 
@@ -158,5 +158,5 @@ docker compose exec backend alembic upgrade head
 - **健康检查**：Compose 健康检查访问 `/healthz`（Nginx 代理到 backend），部署工作流轮询 `http://127.0.0.1:<FRONTEND_PORT>/healthz`。
 - **存储卷**：PostgreSQL 数据在 `shopify-manager_postgres_data`，共享底座本地文件在 `shopify-manager_shared_storage`，RabbitMQ 数据在 `shopify-manager_rabbitmq_data`。
 - **GHCR 私有镜像**：工作流在部署 job 中通过 `GITHUB_TOKEN` 登录 GHCR 后拉取；若手动在 WSL 拉取私有镜像，需先 `docker login ghcr.io`。
-- **Runner 标签**：若修改 runner 标签，请同步修改 `.github/workflows/ci-cd.yml` 中 `deploy.runs-on`。
+- **Runner 标签**：若修改 runner 标签，请同步修改 `.github/workflows/ci-cd.yml` 中 `deploy.runs-on`（当前为 `self-hosted, Linux, wsl`；runner 默认已有 `self-hosted/Linux/X64`，只需额外加 `wsl`）。
 - **仓库当前尚未跟踪的共享底座/前端新文件**：提交到 GitHub 前需先 `git add` 并提交这些目录（`backend/app/shared/`、`backend/tests/test_shared_*.py`、`backend/alembic/versions/0003–0005*.py`、`frontend/src/api/`、`frontend/src/pages/product/`、`frontend/src/test/product.test.tsx`），否则 CI 构建镜像会缺少代码。
