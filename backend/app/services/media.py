@@ -372,7 +372,7 @@ def process_task(task_id: str) -> None:
             )
             if not existing:
                 for seq in range(1, count + 1):
-                    seed = int(hashlib.sha256(f"{task.id}:{seq}".encode("utf-8")).hexdigest()[:8], 16)
+                    seed = int(hashlib.sha256(f"{task.id}:{seq}".encode("utf-8")).hexdigest()[:8], 16) % 2147483647
                     prompt = f"{params.get('style_preset', 'real_scene')}: {params.get('style_extra') or ''}; {params.get('background_scene') or ''}".strip()
                     db.add(
                         MediaGenCandidate(

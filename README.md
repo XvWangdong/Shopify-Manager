@@ -64,6 +64,7 @@ npm run typecheck
 | `.dockerignore` | 后端镜像构建忽略列表 |
 | `.gitignore` | 忽略虚拟环境、缓存、数据库文件、`.env` |
 | `product.db` | 本地运行自动生成的 SQLite 数据库文件（不入库） |
+| `scripts/` | 运维/初始化脚本（`seed_product_demo.py` 商品域演示数据，详见 `scripts/README.md`） |
 
 ### backend/app/（应用主体）
 

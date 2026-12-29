@@ -6,6 +6,7 @@ from decimal import Decimal
 from app.adapters.platform import platform_stub
 from app.database import SessionLocal
 from app.models import OutboxEvent
+from app.services import listing as listing_service
 
 API = "/api/v1/product"
 DD_INPUTS = {
@@ -521,6 +522,7 @@ def test_media_generation_select_and_validation(client):
     assert task["succeeded_count"] == 2
     assert len(task["candidates"]) == 2
     assert all(c["compliance_status"] == "passed" for c in task["candidates"])
+    assert all(isinstance(c["seed"], int) and 0 <= c["seed"] <= 2147483647 for c in task["candidates"])
 
     candidate_id = task["candidates"][0]["id"]
     resp = client.post(
@@ -656,6 +658,38 @@ def test_listing_batch_approval_approve_and_reject(client):
     assert restored["previous_status"] == "not_published"
     assert restored["failure_code"] == "APPROVAL_REJECTED"
     assert restored["records"][0]["status"] == "failed"
+
+
+def test_listing_approval_worker_processes_without_in_memory_approval(client):
+    ready = _prepare_listing_ready(client, stores=("store-s01", "store-s02"))
+    resp = client.post(
+        f"{API}/listings/publish",
+        headers={"Idempotency-Key": "listing-worker-1"},
+        json={
+            "spu_id": ready["spu_id"],
+            "items": [{"store_id": "store-s01"}, {"store_id": "store-s02"}],
+            "mode": "publish",
+        },
+    )
+    assert resp.status_code == 200, resp.text
+    result = resp.json()["data"]["results"][0]
+    assert result["status"] == "awaiting_approval"
+
+    with SessionLocal() as db:
+        decision = listing_service.handle_approval_decision(
+            db,
+            result["approval_id"],
+            "approve",
+            event_id=f"test:{result['approval_id']}:approve",
+        )
+        assert decision["status"] == "approve"
+
+    platform_stub.reset()
+    listing_service.process_record(result["record_id"])
+
+    detail = client.get(f"{API}/listings/{result['listing_id']}").json()["data"]
+    assert detail["status"] == "published"
+    assert detail["platform_product_id"]
 
 
 def test_listing_agent_publish_requires_approval(client, agent_headers):

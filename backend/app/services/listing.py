@@ -22,7 +22,7 @@ from app.models import (
     TimelineEvent,
 )
 from app.schemas import ListingActionRequest, ListingPublishRequest
-from app.services.common import add_timeline, emit_event, get_or_404, new_id, utcnow
+from app.services.common import add_timeline, emit_event, get_or_404, new_id, store_code_for, utcnow
 
 
 def _spu_brief(spu: Spu) -> dict[str, Any]:
@@ -86,13 +86,12 @@ def record_to_dict(record: ListingPublishRecord) -> dict[str, Any]:
 
 
 def listing_to_dict(db: Session, listing: Listing, detail: bool = False) -> dict[str, Any]:
-    store = platform_stub.get_store(listing.store_id)
     data: dict[str, Any] = {
         "id": listing.id,
         "spu_id": listing.spu_id,
         "sku_id": listing.sku_id,
         "store_id": listing.store_id,
-        "store_code": store.get("store_code", ""),
+        "store_code": store_code_for(db, listing.store_id),
         "content_draft_id": listing.content_draft_id,
         "status": listing.status,
         "previous_status": listing.previous_status,
@@ -193,7 +192,7 @@ def precheck_listing(db: Session, actor: ActorContext, payload: ListingPublishRe
             .filter(Listing.spu_id == spu.id, Listing.store_id == store_id)
             .first()
         )
-        store = platform_stub.get_store(store_id)
+        store = {"store_id": store_id, "store_code": store_code_for(db, store_id)}
         mode = "update" if existing is not None else payload.mode
         checked.append(
             {
@@ -417,11 +416,6 @@ def process_record(record_id: str) -> dict[str, Any] | None:
             return None
         if record.status != "queued":
             return record_to_dict(record)
-
-        if record.approval_id:
-            approval = platform_stub.get_approval(record.approval_id)
-            if approval is None or approval.get("status") != "approved":
-                return record_to_dict(record)
 
         listing = db.get(Listing, record.listing_id)
         if listing is None:
@@ -854,8 +848,7 @@ def retry_listing(
 
     spu = db.get(Spu, listing.spu_id)
     spu_name = spu.name if spu else listing.spu_id
-    store = platform_stub.get_store(listing.store_id)
-    store_code = store.get("store_code", "")
+    store_code = store_code_for(db, listing.store_id)
 
     old_status = listing.status
     listing.previous_status = old_status

@@ -25,6 +25,23 @@ def new_id() -> str:
     return str(uuid.uuid4())
 
 
+def store_code_for(db: Session | None, store_id: str | None) -> str:
+    if not store_id:
+        return ""
+    if db is not None:
+        try:
+            from app.shared.models import Store
+
+            store = db.get(Store, store_id)
+            if store is not None and store.code:
+                return store.code
+        except Exception:
+            pass
+    from app.adapters.platform import platform_stub
+
+    return platform_stub.get_store(store_id).get("store_code", "")
+
+
 def next_code(db: Session, column, prefix: str, start: int = 1, pad: int = 4) -> str:
     rows = db.query(column).filter(column.like(f"{prefix}%")).all()
     max_n = start - 1

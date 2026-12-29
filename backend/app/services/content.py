@@ -8,7 +8,6 @@ from sqlalchemy import func, or_
 from sqlalchemy.orm import Session
 
 from app.adapters import llm
-from app.adapters.platform import platform_stub
 from app.auth import ActorContext, ensure_site_access
 from app.envelope import dt_str, page_result
 from app.errors import business_error, conflict, not_found
@@ -19,6 +18,7 @@ from app.services.common import (
     emit_event,
     get_or_404,
     sha256_json,
+    store_code_for,
     utcnow,
 )
 
@@ -172,12 +172,11 @@ def run_checks(title: str | None, body: Any, seo: Any, seo_cfg: Any) -> dict[str
 
 
 def content_to_dict(db: Session, c: ContentDraft, detail: bool = False) -> dict[str, Any]:
-    store = platform_stub.get_store(c.store_id) if c.store_id else {"store_id": c.store_id, "store_code": ""}
     data: dict[str, Any] = {
         "id": c.id,
         "spu_id": c.spu_id,
         "store_id": c.store_id,
-        "store_code": store.get("store_code", ""),
+        "store_code": store_code_for(db, c.store_id),
         "revision": c.revision,
         "is_latest": c.is_latest,
         "status": c.status,
