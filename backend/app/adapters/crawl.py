@@ -7,7 +7,7 @@ import re
 from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import Any, Callable
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 import httpx
 
@@ -74,6 +74,70 @@ def _meta_content(html: str, key: str) -> str | None:
     return None
 
 
+def _extract_source_item_id(url: str) -> str:
+    parsed = urlparse(url)
+    query = parse_qs(parsed.query)
+    for key in ("id", "item_id", "product_id", "asin", "skuId", "sku_id"):
+        values = query.get(key)
+        if values and str(values[0]).strip():
+            return f"{parsed.netloc.lower()}:{str(values[0]).strip()}"[:128]
+    path_tail = [p for p in parsed.path.split("/") if p]
+    if path_tail and path_tail[-1].lower() not in {
+        "item.htm",
+        "item.html",
+        "index.html",
+        "index.htm",
+        "index.php",
+        "detail",
+        "product",
+    }:
+        return path_tail[-1][:128]
+    return hashlib.sha1(url.encode("utf-8")).hexdigest()[:12]
+
+
+def _json_ld_product(html: str) -> dict[str, Any] | None:
+    import json
+
+    for raw in re.findall(
+        r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>',
+        html,
+        flags=re.I | re.S,
+    ):
+        try:
+            data = json.loads(raw.strip())
+        except (TypeError, ValueError):
+            continue
+        candidates = data if isinstance(data, list) else [data]
+        if isinstance(data, dict) and isinstance(data.get("@graph"), list):
+            candidates.extend(data["@graph"])
+        for node in candidates:
+            if not isinstance(node, dict):
+                continue
+            node_type = node.get("@type")
+            types = node_type if isinstance(node_type, list) else [node_type]
+            if not any(str(t).lower() == "product" for t in types if t):
+                continue
+            offers = node.get("offers")
+            if isinstance(offers, list):
+                offers = offers[0] if offers else None
+            images = node.get("image")
+            if isinstance(images, str):
+                images = [images]
+            elif isinstance(images, dict):
+                images = [images.get("url")] if images.get("url") else []
+            elif isinstance(images, list):
+                images = [x.get("url") if isinstance(x, dict) else x for x in images]
+            else:
+                images = []
+            return {
+                "title": node.get("name"),
+                "price": offers.get("price") if isinstance(offers, dict) else None,
+                "currency": offers.get("priceCurrency") if isinstance(offers, dict) else None,
+                "images": [str(x) for x in images if x],
+            }
+    return None
+
+
 def single_url_adapter(query: dict[str, Any], max_items: int, timeout_s: int) -> list[FetchedItem]:
     urls = query.get("urls")
     if not isinstance(urls, list) or not urls:
@@ -88,7 +152,13 @@ def single_url_adapter(query: dict[str, Any], max_items: int, timeout_s: int) ->
                 url,
                 timeout=timeout,
                 follow_redirects=True,
-                headers={"User-Agent": "ShopifyManagerBot/0.1 (+dev)"},
+                headers={
+                    "User-Agent": (
+                        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                        "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+                    ),
+                    "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
+                },
             )
             resp.raise_for_status()
             html = resp.text
@@ -97,41 +167,48 @@ def single_url_adapter(query: dict[str, Any], max_items: int, timeout_s: int) ->
         except Exception as exc:  # noqa: BLE001 - normalize network failures
             raise DomainError("PRODUCT_CRAWL_FETCH_FAILED", f"抓取失败：{exc}", 422) from exc
 
+        ld = _json_ld_product(html) or {}
         title_match = re.search(r"<title[^>]*>(.*?)</title>", html, flags=re.I | re.S)
         og_title = _meta_content(html, "og:title")
-        title = (
-            og_title
-            or (title_match.group(1).strip() if title_match and title_match.group(1) else "")
-            or url
+        raw_title = og_title or ld.get("title") or (
+            title_match.group(1).strip() if title_match and title_match.group(1) else ""
         )
-        title = re.sub(r"\s+", " ", title).strip()[:512]
+        title = re.sub(r"\s+", " ", str(raw_title or "")).strip()[:512]
         price_raw = (
             _meta_content(html, "product:price:amount")
             or _meta_content(html, "og:price:amount")
             or _meta_content(html, "price")
+            or ld.get("price")
         )
-        price = _parse_price(price_raw) if price_raw else None
-        currency = (_meta_content(html, "product:price:currency") or "USD").upper()[:3]
+        price = _parse_price(str(price_raw)) if price_raw not in (None, "") else None
+        currency = str(
+            _meta_content(html, "product:price:currency") or ld.get("currency") or "USD"
+        ).upper()[:3]
         og_image = _meta_content(html, "og:image")
-        images = [og_image] if og_image else []
-        path_tail = [p for p in urlparse(url).path.split("/") if p]
-        item_id = path_tail[-1] if path_tail else hashlib.sha1(url.encode("utf-8")).hexdigest()[:12]
+        images = [og_image] if og_image else list(ld.get("images") or [])
+        if not title and price is None and not images:
+            raise DomainError(
+                "PRODUCT_CRAWL_PARSE_FAILED",
+                "页面未解析到商品信息（可能为登录/反爬/JS 渲染页面；当前单链接抓取仅支持静态 HTML 与 OG/JSON-LD 标签）",
+                422,
+            )
+        item_id = _extract_source_item_id(url)
         items.append(
             FetchedItem(
-                title=title,
+                title=title or url,
                 source_url=url,
                 source_item_id=item_id,
                 price_amount=price,
                 currency=currency,
                 images=images,
                 normalized_fields={
-                    "title": title,
+                    "title": title or url,
                     "price_amount": str(price) if price is not None else None,
                     "currency": currency,
                     "images": images,
                 },
                 field_confidence={
-                    "title": 0.95,
+                    "title": 0.95 if title else 0.0,
                     "price": 0.88 if price is not None else 0.0,
                     "images": 0.90 if images else 0.0,
                 },
@@ -139,7 +216,7 @@ def single_url_adapter(query: dict[str, Any], max_items: int, timeout_s: int) ->
                 raw={
                     "url": url,
                     "http_status": resp.status_code,
-                    "title": title,
+                    "title": title or url,
                     "price_amount": str(price) if price is not None else None,
                     "currency": currency,
                     "images": images,

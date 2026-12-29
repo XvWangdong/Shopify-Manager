@@ -7,7 +7,7 @@ import uuid
 from datetime import datetime, timezone
 from decimal import Decimal
 from typing import Any
-from urllib.parse import urlparse, urlunparse
+from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
 from sqlalchemy import func
 from sqlalchemy.orm import Session
@@ -98,13 +98,41 @@ def emit_event(
     return event
 
 
+_TRACKING_QUERY_KEYS = frozenset(
+    {
+        "spm",
+        "xxc",
+        "pricetid",
+        "utparam",
+        "loginbonus",
+        "ali_refid",
+        "ali_trackid",
+        "mi_id",
+        "mm_sceneid",
+        "scm",
+        "pvid",
+        "refer",
+        "ref",
+        "from",
+    }
+)
+
+
 def normalize_url(url: str) -> str:
     raw = (url or "").strip()
     parsed = urlparse(raw)
     scheme = parsed.scheme.lower() or "https"
     netloc = parsed.netloc.lower()
     path = re.sub(r"/+$", "", parsed.path or "")
-    return urlunparse((scheme, netloc, path, "", "", ""))
+    kept: list[tuple[str, str]] = []
+    for key, value in parse_qsl(parsed.query, keep_blank_values=False):
+        key_lower = key.lower()
+        if key_lower in _TRACKING_QUERY_KEYS or key_lower.startswith(("utm_", "ali_", "mi_", "mm_")):
+            continue
+        kept.append((key, value))
+    kept.sort()
+    query = urlencode(kept)
+    return urlunparse((scheme, netloc, path, "", query, ""))
 
 
 def sha256_text(text: str) -> str:

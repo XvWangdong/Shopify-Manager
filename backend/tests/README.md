@@ -1,6 +1,6 @@
 ﻿# backend/tests
 
-后端自动化测试目录，使用 `pytest` 与 FastAPI `TestClient`，共 18 个测试文件、89 个通过用例（产品域 + 共享底座 + Agent/基础设施；另有 2 个 PostgreSQL 集成用例默认跳过，设置 `SHARED_PG_TEST_URL` 后运行）。
+后端自动化测试目录，使用 `pytest` 与 FastAPI `TestClient`，共 19 个测试文件、93 个通过用例（产品域 + 共享底座 + Agent/基础设施；另有 2 个 PostgreSQL 集成用例默认跳过，设置 `SHARED_PG_TEST_URL` 后运行）。
 
 ## 文件
 
@@ -9,6 +9,7 @@
 - `conftest.py`：在导入应用前设置临时 SQLite `DATABASE_URL`、临时 `SHARED_STORAGE_DIR`，清理 `PRODUCT_DB_SCHEMA`/`SHARED_DB_SCHEMA`；提供每个用例自动重置数据库（含 shared 表与 seed）、`platform_stub.reset()`、`agent_runtime_stub.reset()`，以及 `TestClient`、管理员/其他站点/Agent Header 和 `admin_actor` fixture
 - `test_calc.py`：`services/calc.py` 中 `calculate_dd` 的单元测试
 - `test_product_flow.py`：产品域 F1–F5 全链路测试
+- `test_crawl_single_url.py`：单链接抓取适配器测试（URL 规范化/去重键、JSON-LD 解析、反爬/JS 空页面报错）
 - `test_agent.py`：Agent 工具网关测试
 - `test_langgraph.py`：LangGraph 主图/子图、检查点与 interrupt/resume 测试
 - `test_agent_api.py`：`/api/v1/agent` 接口测试（含 SSE 事件帧 id 与 `Last-Event-ID`/`last_event_id` 补发过滤）
