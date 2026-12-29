@@ -16,4 +16,4 @@ FastAPI 路由层：提供产品域 `/api/v1/product` 业务接口、开发用�
 - `media.py`：素材生成草稿、图片/视频生成任务、候选素材选择/废弃、素材库登记/编辑/关联
 - `listing.py`：Listing 草稿、单个/批量发布、平台审批触发、重试、下架、查询
 - `dev_platform.py`：开发测试用平台审批模拟接口：查看审批单、批准/拒绝（驱动 Listing 流程）
-- `agent.py`：Agent 运行时接口：运行、查询、恢复、取消、SSE 事件流
+- `agent.py`：Agent 运行时接口：运行、查询、恢复、取消、SSE 事件流（递增事件 `id`，支持 `Last-Event-ID` Header 与 `last_event_id` 查询参数补发）

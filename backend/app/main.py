@@ -19,6 +19,13 @@ from app.api import (
 from app.database import init_db
 from app.envelope import RequestContextMiddleware, error_envelope
 from app.errors import DomainError
+from app.shared.api import audit as shared_audit
+from app.shared.api import codes as shared_codes
+from app.shared.api import compat as shared_compat
+from app.shared.api import dictionaries as shared_dictionaries
+from app.shared.api import events as shared_events
+from app.shared.api import files as shared_files
+from app.shared.api import stores as shared_stores
 
 
 def _validation_details(exc: RequestValidationError) -> list[dict[str, str]]:
@@ -40,6 +47,7 @@ def _validation_details(exc: RequestValidationError) -> list[dict[str, str]]:
 def create_app() -> FastAPI:
     app = FastAPI(title="Shopify Manager Product API", version="1.0.0")
     app.add_middleware(RequestContextMiddleware)
+    app.add_middleware(shared_compat.DeprecationMiddleware)
 
     @app.exception_handler(DomainError)
     async def _domain_error_handler(request: Request, exc: DomainError) -> JSONResponse:
@@ -77,6 +85,21 @@ def create_app() -> FastAPI:
     app.include_router(mcp.router)
     app.include_router(dev_platform.router)
     app.include_router(agent.router)
+
+    app.include_router(shared_codes.router, prefix="/api/v1/shared")
+    app.include_router(shared_codes.internal_router, prefix="/api/v1/shared")
+    app.include_router(shared_audit.router, prefix="/api/v1/shared")
+    app.include_router(shared_audit.internal_router, prefix="/api/v1/shared")
+    app.include_router(shared_stores.router, prefix="/api/v1/shared")
+    app.include_router(shared_dictionaries.router, prefix="/api/v1/shared")
+    app.include_router(shared_files.router, prefix="/api/v1/shared")
+    app.include_router(shared_files.internal_router, prefix="/api/v1/shared")
+    app.include_router(shared_events.router, prefix="/api/v1/shared")
+
+    # Transitional aliases for legacy platform paths (deprecated; see DeprecationMiddleware).
+    app.include_router(shared_files.router, prefix="/api/v1/platform", include_in_schema=False)
+    app.include_router(shared_audit.router, prefix="/api/v1/platform", include_in_schema=False)
+    app.include_router(shared_compat.router, prefix="/api/v1/platform", include_in_schema=False)
 
     @app.get("/healthz")
     def healthz() -> dict[str, str]:

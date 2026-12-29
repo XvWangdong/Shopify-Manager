@@ -17,8 +17,8 @@ import { PlatformPage } from './pages/platform';
 import { Customer360Page, ServiceInboxPage } from './pages/service';
 import { AdsPage, EmailPage, ReviewPage } from './pages/marketing';
 import {
-  CandidateDetailPage, DdDetailPage, DdPage, DdRecordsPage, ManualUploadPage, MediaGenPage, ProductDetailPage,
-  ProductLibraryPage, SelectionCandidatesPage, SelectionCrawlPage,
+  CandidateDetailPage, ContentPage, DdDetailPage, DdPage, DdRecordsPage, ListingPage, ManualUploadPage,
+  MediaGenPage, ProductDetailPage, ProductLibraryPage, SelectionCandidatesPage, SelectionCrawlPage,
 } from './pages/product';
 
 function ProductPage({ page }: { page: PageDef }) {
@@ -32,7 +32,9 @@ function ProductPage({ page }: { page: PageDef }) {
     case 'product-products': return <ProductLibraryPage page={page} />;
     case 'product-manual-upload': return <ManualUploadPage page={page} />;
     case 'product-detail': return <ProductDetailPage page={page} />;
+    case 'product-content': return <ContentPage page={page} />;
     case 'product-media-gen': return <MediaGenPage page={page} />;
+    case 'product-listing': return <ListingPage page={page} />;
     default:
       if (page.type === 'editor') return <EditorPage page={page} />;
       if (page.type === 'matrix') return <MatrixPage page={page} />;

@@ -16,8 +16,8 @@
 | 02 | `02-content-media-listing/` | F4/F5 详情页/素材生成/上架与发布 | 已完成 |
 | 03 | `03-agent-tools/` | Product Agent 工具/路由/状态图/运行时接入 | 已完成 |
 | 04 | `04-integration-tests/` | FastAPI 接口、集成测试、README 与整体验证 | 已完成 |
-| 05 | `05-frontend-wiring/` | 产品域前端接入真实 API（后续步骤） | 未开始 |
-| 06 | `06-capability-completion/` | 基础设施补齐：Agent API/SSE、Outbox/Celery、Alembic/RLS、Postgres Checkpointer | 核心已完成（T6.7–T6.9 后续） |
+| 05 | `05-frontend-wiring/` | 产品域前端接入真实 API | 已完成（typecheck/test/build 通过） |
+| 06 | `06-capability-completion/` | 基础设施补齐：Agent API/SSE、Outbox/Celery、Alembic/RLS、Postgres Checkpointer | 核心已完成（T6.9 已补齐；T6.7/T6.8 外部环境保留） |
 
 全局进度汇总见 `status.md`。步骤 06 的详细说明见 `06-capability-completion/README.md`；后端实现以代码与 `backend/README.md` 为准。
 

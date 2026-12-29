@@ -4,8 +4,9 @@
 
 ## 子目录
 
-- `pages/`：各业务域页面与通用页面模板，详见 `pages/README.md`
-- `test/`：Vitest + Testing Library 测试目录（setup、冒烟测试），详见 `test/README.md`
+- `api/`：后端 API 客户端（商品域真实接口、统一信封/错误/幂等键），详见 `api/README.md`
+- `pages/`：各业务域页面与通用页面模板，详见 `pages/README.md`；商品域真实接入页面见 `pages/product/README.md`
+- `test/`：Vitest + Testing Library 测试目录（setup、冒烟测试、商品域 API/页面测试），详见 `test/README.md`
 
 ## 文件
 

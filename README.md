@@ -161,7 +161,21 @@ npm run typecheck
 | `README.md` | Worker 目录说明（任务路由、环境变量、启动命令） |
 | `__init__.py` | 标识包 |
 | `celery_app.py` | 创建 Celery 应用并配置 broker、队列路由、UTC 与 eager 模式 |
-| `tasks.py` | 注册抓取、素材、Listing 处理及 Outbox 分发任务，并将内部事件路由到对应任务 |
+| `tasks.py` | 注册抓取、素材、Listing 处理及 Outbox 分发任务，并将内部事件路由到对应任务；另含共享底座 `shared.outbox.relay` |
+
+### backend/app/shared/（全域共享底座）
+
+| 文件 / 目录 | 作用 |
+|---|---|
+| `README.md` | 共享底座模块说明、文件清单与已知限制 |
+| `models.py` | `SharedBase` 与 12 张共享表（站点/字典/编号/文件/幂等/Outbox-Inbox/事件契约/审计） |
+| `seed.py` | 幂等 seed 系统字典、编号序列（含初始计数）与 5 条 `shared.*` 事件契约 |
+| `context.py` | RLS 上下文、权限/站点校验、内部服务鉴权、幂等键依赖 |
+| `schemas.py` | 共享 API 请求模型 |
+| `services/` | 审计/幂等/编号/Outbox/Inbox/站点/字典/文件/契约服务 |
+| `api/` | `/api/v1/shared` 公共/内部路由与旧平台路径兼容别名 |
+| `adapters/` | 对象存储抽象与本地实现（`LocalStorageBackend`） |
+| `workers/` | Outbox Relay（`relay_pending_outbox`） |
 
 ### backend/alembic/（数据库迁移）
 
@@ -173,6 +187,9 @@ npm run typecheck
 | `versions/README.md` | 迁移脚本目录说明 |
 | `versions/0001_initial_product.py` | 基线迁移：创建全部产品域数据表 |
 | `versions/0002_product_rls.py` | PostgreSQL 站点行级安全（RLS）策略迁移 |
+| `versions/0003_shared_baseline.py` | 共享底座基线：`shared` 12 张表 + 字典/编号序列 seed |
+| `versions/0004_shared_rls.py` | 共享底座 PostgreSQL RLS 策略迁移 |
+| `versions/0005_shared_event_contracts_seed.py` | 幂等 seed 5 条 `shared.*` 事件契约 |
 
 ### backend/tests/（后端测试）
 
@@ -186,8 +203,14 @@ npm run typecheck
 | `test_agent.py` | Agent 工具网关、人工确认、路由与 AI 接口测试 |
 | `test_langgraph.py` | LangGraph 状态图、中断/恢复流程测试 |
 | `test_agent_api.py` | Agent API 测试：直接运行、SSE 事件流、中断恢复、取消与幂等 |
-| `test_infra.py` | 基础设施测试：Alembic 迁移、RLS 策略 SQL、检查点工厂 |
+| `test_infra.py` | 基础设施测试：Alembic 迁移（head=`0005`）、RLS 策略 SQL、检查点工厂 |
 | `test_outbox_celery.py` | Outbox 事件分发与 Celery 任务测试 |
+| `test_shared_foundation.py` | 共享底座模型/约束/seed/初始化测试 |
+| `test_shared_kernel.py` | 共享内核：权限/RLS 上下文、审计、幂等、编号、Outbox 写入测试 |
+| `test_shared_stores_dicts.py` | 站点/字典 API、ETag、事件、审计、权限测试 |
+| `test_shared_files.py` | 文件存储适配、上传/扫描/下载/删除/关联与授权测试 |
+| `test_shared_events.py` | 事件契约、payload 校验、Relay、Inbox、运维 API 测试 |
+| `test_shared_acceptance.py` | 共享底座端到端验收与旧平台路径兼容别名测试 |
 
 ---
 
@@ -293,6 +316,19 @@ npm run typecheck
 | `03-agent-tools/README.md` `plan.md` `tasks.md` `status.md` | 步骤 03：Product Agent 工具、路由、状态图、运行时 |
 | `04-integration-tests/README.md` `plan.md` `tasks.md` `status.md` | 步骤 04：接口集成与自动化测试 |
 | `05-frontend-wiring/README.md` `plan.md` `tasks.md` `status.md` | 步骤 05：前端页面接入真实 API |
+
+### spec/domains/shared/steps/（全域共享底座分步实现）
+
+| 文件 | 作用 |
+|---|---|
+| `README.md` | 共享底座 6 个阶段总览、跨阶段接口与执行规则 |
+| `status.md` | 共享底座实现进度、验证记录与已知限制 |
+| `00-foundation-models/README.md` `plan.md` `tasks.md` | 阶段 00：包骨架、12 张 ORM 表、迁移 0003/0004、seed、测试夹具 |
+| `01-shared-kernel/README.md` `plan.md` `tasks.md` | 阶段 01：权限/上下文、审计、幂等、编号、Outbox 写入、编号/审计 API |
+| `02-sites-dictionaries/README.md` `plan.md` `tasks.md` | 阶段 02：站点、字典、ETag、bootstrap |
+| `03-files-storage/README.md` `plan.md` `tasks.md` | 阶段 03：存储适配、文件上传/下载/删除/关联/扫描接口 |
+| `04-events-outbox-ops/README.md` `plan.md` `tasks.md` | 阶段 04：事件契约、Relay、Inbox、运维 API、契约 seed（0005） |
+| `05-integration-acceptance/README.md` `plan.md` `tasks.md` | 阶段 05：路由集成、旧平台路径兼容别名、端到端验收、文档同步 |
 
 ### spec/ui-draft/（UI 原型）
 

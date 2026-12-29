@@ -13,7 +13,8 @@
 - `agent/`：Product Agent 名片、路由、状态、校验、子流程与 LangGraph 主图
 - `tools/`：Agent 工具规格、注册表、上下文与具体处理函数
 - `events/`：Outbox 事件分发
-- `workers/`：Celery 应用与异步任务
+- `workers/`：Celery 应用与异步任务（含共享底座 `shared.outbox.relay`）
+- `shared/`：全域共享底座（站点/字典/编号/文件/幂等/Outbox-Inbox/事件契约/审计；schema `shared`），详见 `shared/README.md`
 
 ## 文件
 

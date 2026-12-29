@@ -11,8 +11,10 @@ os.environ.setdefault("APP_ENV", "test")
 os.environ.setdefault("INLINE_TASKS", "true")
 os.environ.setdefault("DEV_AUTH", "true")
 os.environ.setdefault("LLM_STUB", "true")
+os.environ.setdefault("SHARED_STORAGE_DIR", str(Path(_TMP_DIR) / "shared-storage"))
 os.environ.pop("DEFAULT_SITE_IDS", None)
 os.environ.pop("PRODUCT_DB_SCHEMA", None)
+os.environ.pop("SHARED_DB_SCHEMA", None)
 
 import pytest
 from fastapi.testclient import TestClient

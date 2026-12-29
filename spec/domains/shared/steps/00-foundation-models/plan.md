@@ -76,6 +76,7 @@
     - platform：`shopify`；
     - carrier：`usps`、`ups`、`fedex`、`dhl`。
   - `code_sequence` 定义 7 条：`product/candidate`（`C-`，width 4，`none`，模板 `{prefix}{value}`）、`product/dd`（`DD-`，4，`none`）、`product/spu`（`SPU-`，4，`none`）、`product/crawl_task`（`CR-`，width 3，`daily`，模板 `{prefix}{scope_key}-{value}`）、`trade/order`（`SO-`，4，`none`）、`trade/purchase_order`（`PO-`，3，`none`）、`platform/approval`（`AP-`，2，`none`）。`step=1`、`status='active'`、`created_by='system'`。
+  - 同时为 `scope_policy='none'` 的 6 条序列 seed 初始计数行（`scope_key=''`），`next_value` 分别为 candidate=1001、dd=2001、spu=1001、order=8821、purchase_order=102、approval=1，使首批编号与设计示例一致（`C-1001`、`DD-2001`、`SPU-1001`、`SO-8821`、`PO-102`、`AP-01`）；`daily` 类 `crawl_task` 不预置计数（按日从 1 开始 → `CR-YYYYMMDD-001`）。
 - 不在本阶段 seed 事件契约（阶段 04 在 `seed.py` 追加并由迁移 0005 调用）。
 
 ### 4.4 数据库初始化与 Alembic

@@ -22,7 +22,7 @@
 
 ## 子目录
 
-- `steps/`：按步骤组织的子计划 + 任务 + 当前状态/进度文件，总进度见 `steps/status.md`，步骤说明见 `steps/README.md`。当前 00–04 已完成，05 前端接入待开始
+- `steps/`：按步骤组织的子计划 + 任务 + 当前状态/进度文件，总进度见 `steps/status.md`，步骤说明见 `steps/README.md`。当前 00–06 本地可验证能力已完成（05 前端已接入真实 API；T6.9 SSE Last-Event-ID 已补齐；T6.7 真实 PostgreSQL 与 T6.8 真实外部适配器待环境）
 
 ## 相关文档
 

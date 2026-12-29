@@ -19,6 +19,9 @@ ALL_PERMISSIONS = frozenset(
         "product:asset_select",
         "product:listing",
         "agent:use",
+        "platform:admin",
+        "platform:file",
+        "platform:audit_read",
     }
 )
 

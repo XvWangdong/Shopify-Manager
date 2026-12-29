@@ -37,6 +37,30 @@ def dispatch_outbox_task(limit: int = 100) -> dict[str, int]:
     return {"published": result.get("published", 0)}
 
 
+@celery_app.task(name="shared.outbox.relay")
+def relay_shared_outbox(limit: int = 100) -> dict[str, int]:
+    from app.shared.workers.relay import relay_pending_outbox
+
+    return relay_pending_outbox(limit=limit)
+
+
+@celery_app.task(name="shared.retention.cleanup")
+def cleanup_shared_retention() -> dict[str, int]:
+    from app.database import SessionLocal
+    from app.shared.services.retention import cleanup_retention
+
+    db = SessionLocal()
+    try:
+        result = cleanup_retention(db)
+        db.commit()
+        return result
+    except Exception:
+        db.rollback()
+        raise
+    finally:
+        db.close()
+
+
 def enqueue_process(kind: str, object_id: str, background_tasks: Any = None) -> dict[str, Any]:
     """Dispatch a long-running process either in-process (dev/tests) or to Celery.
 

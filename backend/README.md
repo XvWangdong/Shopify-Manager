@@ -14,9 +14,11 @@ uv run pytest -q
 - 健康检查：`GET /healthz` 返回 `{"status":"ok","service":"product"}`
 - 产品域 API 前缀：`/api/v1/product`
 - 开发用平台审批 API 前缀：`/api/v1/platform/approvals`（内存 stub）
-- Agent API 前缀：`/api/v1/agent`（发起运行、查询、恢复、取消、SSE 事件）
+- 共享底座 API 前缀：`/api/v1/shared`（启动数据/站点/字典/文件/审计/编号/事件契约/Outbox-Inbox；内部接口 `/api/v1/shared/internal/*`）
+- 共享底座过渡别名（带 `Deprecation: true` 响应头，后续下线）：`GET /api/v1/platform/stores`、`/api/v1/platform/files/*`、`GET /api/v1/platform/audit-logs`
+- Agent API 前缀：`/api/v1/agent`（发起运行、查询、恢复、取消、SSE 事件；事件带递增 `id`，支持 `Last-Event-ID` / `last_event_id` 断线补发）
 - 统一响应信封：`{code, message, data, request_id, trace_id}`；校验失败返回 `400 VALIDATION_ERROR`
-- 数据库迁移：`uv run alembic upgrade head`（目录说明见 `alembic/README.md`）
+- 数据库迁移：`uv run alembic upgrade head`（当前 head：`0005_shared_event_contracts_seed`，目录说明见 `alembic/README.md`）
 
 ## 开发鉴权 Header
 
@@ -29,7 +31,8 @@ uv run pytest -q
 | `X-Permissions` | 直接指定权限列表，逗号分隔，会跟角色权限合并 |
 | `X-Site-Ids` | 可访问站点列表，逗号分隔；缺省不限，填 `other-store` 可测试跨站点拦截 |
 | `X-Actor-Source` | `user` / `agent` / `system`；`agent` 来源的高风险写操作需要人工确认 |
-| `Idempotency-Key` | 写接口幂等键（`POST /listings/publish` 必填，抓取/素材生成/发布建议携带） |
+| `Idempotency-Key` | 写接口幂等键（`POST /listings/publish` 必填，抓取/素材生成/发布建议携带；共享底座站点/字典/文件/事件契约写接口及 Outbox 重试必填） |
+| `X-Service-Name` / `X-Service-Token` | 共享底座内部服务接口鉴权（`/api/v1/shared/internal/*`）；`X-Service-Name` 必填，`SHARED_INTERNAL_TOKEN` 配置后需匹配 `X-Service-Token` |
 | `X-Request-Id` | 可选请求 ID，响应头会回写 `X-Request-Id` 与 `X-API-Version: 1` |
 
 ## 目录与文件
@@ -58,6 +61,21 @@ uv run pytest -q
 | `CELERY_TASK_ALWAYS_EAGER` | 空 | 设为 true 时 Celery 任务本地同步执行 |
 | `LANGGRAPH_POSTGRES_CHECKPOINTER` | `false` | 是否使用 PostgreSQL 存 LangGraph 检查点，否则用内存 |
 | `LANGGRAPH_CHECKPOINTER_SCHEMA` | 空 | PostgreSQL Checkpointer 使用的 schema |
+| `SHARED_DB_SCHEMA` | PG 默认 `shared`，SQLite 为空 | 共享底座 PostgreSQL schema；SQLite/测试不设 |
+| `SHARED_STORAGE_PROVIDER` | `local` | 共享对象存储提供方：`local`、`s3`、`r2`、`minio`（后三者走 S3 兼容适配器） |
+| `SHARED_STORAGE_DIR` | `./shared_storage` | 本地对象存储根目录（测试用临时目录） |
+| `SHARED_STORAGE_BUCKET` | `shared` | 本地对象存储桶标识 |
+| `SHARED_STORAGE_REGION` / `SHARED_STORAGE_ENDPOINT_URL` | 空 | S3 兼容存储区域与自定义端点（R2/MinIO） |
+| `SHARED_STORAGE_ACCESS_KEY` / `SHARED_STORAGE_SECRET_KEY` | 空 | S3 兼容存储凭证（不提交真实值） |
+| `SHARED_STORAGE_FORCE_PATH_STYLE` | `false` | MinIO/自建 S3 是否强制 path-style 寻址 |
+| `SHARED_INTERNAL_TOKEN` | 空 | 共享底座内部服务接口共享令牌；非开发环境必须配置 |
+| `SHARED_EVENT_BROKER_URL` | 空 | 共享 Outbox Relay 的 RabbitMQ/Kombu broker 地址；配置后优先投递到 topic exchange |
+| `SHARED_EVENT_BROKER_EXCHANGE` | `shared.events` | 共享事件 topic exchange 名称 |
+| `SHARED_EVENT_BROKER_ROUTING_KEY` | 空（默认事件 `event_type`） | 共享事件 routing key |
+| `SHARED_EVENT_PUBLISH_URL` | 空 | 未配置 broker 时 Relay 默认 publisher 的 HTTP 地址；为空时本地 no-op |
+| `SHARED_RETENTION_OUTBOX_PUBLISHED_DAYS` / `SHARED_RETENTION_OUTBOX_DEAD_DAYS` | `14` / `90` | 已发布 / 死信 Outbox 事件保留天数 |
+| `SHARED_RETENTION_INBOX_DAYS` / `SHARED_RETENTION_INBOX_DEAD_DAYS` | `60` / `90` | 已处理 / 死信 Inbox 记录保留天数 |
+| `SHARED_RETENTION_FILE_DELETED_DAYS` | `7` | 已删除文件对象物理清理延迟天数 |
 
 ## 当前简化实现（stub 与边界）
 

@@ -15,8 +15,9 @@
 - [x] **T6.12 选品抓取接入 MCP**：`app/adapters/crawl.py` 中 `meta_ad_library` / `sellersprite` 在对应 MCP 配置就绪时优先走真实 MCP（`ads_library_search`、`product_research` / `asin.detail|asin.list`），按工具 schema 过滤参数并解析结构化结果为 `FetchedItem`；未配置 key 时保留本地 demo 回退；空结果不误判/不替换 demo。
 - [x] **T6.13 MCP 测试**：`tests/test_mcp.py`（配置/密钥脱敏/策略分类/Manager/API/抓取适配器/真实 stdio MCP server 协议 list+call）；全量 `uv run pytest -q` 54 passed。
 
+- [x] **T6.9 SSE Last-Event-ID 补发**：`app/api/agent.py` SSE 帧增加递增 `id` 与 `Last-Event-ID` Header / `last_event_id` 查询参数过滤，仅补发更新时间之后的事件；测试 `tests/test_agent_api.py`（`test_agent_api_sse_last_event_id_replays_only_newer_frames`）。
+
 ## 后续任务（未完成，保留）
 
 - [ ] T6.7 真实 PostgreSQL 实库执行 Alembic + RLS 集成测试（需 PG 环境）。
 - [ ] T6.8 真实 Keycloak/PlatformGateway/Shopify/ComfyUI/Sandbox/LiteLLM 适配器接入。
-- [ ] T6.9 SSE 实时推送与 Last-Event-ID 补发（当前快照流）。

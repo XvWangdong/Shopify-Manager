@@ -24,6 +24,8 @@
 
 - `steps/`：分阶段实施计划、任务清单与进度（`steps/README.md` 阶段总览，`steps/status.md` 当前状态）；后续可按需补充 `design/`、`dev/` 等，新建目录需按仓库 `AGENTS.md` 补充 `README.md`。
 
+> 实现状态（2026-12-29）：已按 `steps/` 完成 `shared` 后端模块（阶段 00–05，42/42 任务）；能力补齐已完成保留清理定时任务、S3 兼容存储适配器、RabbitMQ/Kombu 事件发布适配器与 PostgreSQL 集成测试（默认跳过）；全量测试 87 passed, 2 skipped，详见 `steps/status.md`；后端实现见 `backend/app/shared/README.md`。
+
 ## 职责范围
 
 | 能力 | 说明 | 对应表 / API |

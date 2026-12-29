@@ -7,7 +7,7 @@ Celery 应用与异步任务入口：把产品域抓取、素材生成、Listing
 - `README.md`：本目录说明
 - `__init__.py`：标识 `workers` 为 Python 包
 - `celery_app.py`：创建 `shopify_product` Celery 应用，读取 broker/backend、配置序列化/UTC/队列路由/eager 模式，并确保任务模块被导入注册
-- `tasks.py`：任务定义：`process_crawl_task`、`process_media_task`、`process_listing_record`、`dispatch_outbox_task`，以及把内部事件路由到对应任务的 `dispatch_internal_task`
+- `tasks.py`：任务定义：`process_crawl_task`、`process_media_task`、`process_listing_record`、`dispatch_outbox_task`、`relay_shared_outbox`（共享底座 Outbox Relay），以及把内部事件路由到对应任务的 `dispatch_internal_task`
 
 ## 任务与路由
 
@@ -17,6 +17,7 @@ Celery 应用与异步任务入口：把产品域抓取、素材生成、Listing
 | `product.media.process` | `product.media` | 调用 `app.services.media.process_task(task_id)` |
 | `product.listing.process` | `product.listing` | 调用 `app.services.listing.process_record(record_id)` |
 | `product.outbox.dispatch` | `product.maintenance` | 调用 `app.events.outbox.dispatch_pending_events(limit)` |
+| `shared.outbox.relay` | `shared.events` | 调用 `app.shared.workers.relay.relay_pending_outbox(limit)`（共享底座 Outbox Relay） |
 
 ## 环境变量
 
@@ -28,7 +29,7 @@ Celery 应用与异步任务入口：把产品域抓取、素材生成、Listing
 
 ```powershell
 cd backend
-uv run celery -A app.workers.celery_app:celery_app worker -Q product.crawl,product.media,product.listing,product.maintenance -l info
+uv run celery -A app.workers.celery_app:celery_app worker -Q product.crawl,product.media,product.listing,product.maintenance,shared.events -l info
 uv run celery -A app.workers.celery_app:celery_app beat -l info
 ```
 

@@ -135,6 +135,38 @@ def test_agent_api_cancel_run_and_idempotent(client):
     assert again.json()["data"]["status"] == "cancelled"
 
 
+def test_agent_api_sse_last_event_id_replays_only_newer_frames(client):
+    dd_id = _seed_due_diligence(client)
+    resp = client.post(
+        f"{API}/internal/runs",
+        json={
+            "agent": "product",
+            "subgraph": "due_diligence",
+            "input": {"due_diligence_id": dd_id, "force": False},
+        },
+    )
+    run_id = resp.json()["data"]["run_id"]
+    full = client.get(f"{API}/runs/{run_id}/events")
+    assert full.status_code == 200
+    text = full.text
+    ids = [line.split(":", 1)[1].strip() for line in text.splitlines() if line.startswith("id:")]
+    assert ids == [str(i) for i in range(1, len(ids) + 1)]
+    assert len(ids) >= 3
+    assert "event: run.started" in text
+
+    resumed = client.get(f"{API}/runs/{run_id}/events", headers={"Last-Event-ID": ids[0]})
+    assert resumed.status_code == 200
+    assert "event: run.started" not in resumed.text
+    assert "event: done" in resumed.text
+    resumed_ids = [line.split(":", 1)[1].strip() for line in resumed.text.splitlines() if line.startswith("id:")]
+    assert resumed_ids == ids[1:]
+
+    via_query = client.get(f"{API}/runs/{run_id}/events", params={"last_event_id": ids[-1]})
+    assert via_query.status_code == 200
+    assert "event: done" not in via_query.text
+    assert via_query.text == ""
+
+
 def test_agent_api_resume_missing_run_returns_404_envelope(client):
     resp = client.post(
         f"{API}/runs/does-not-exist/actions/resume",

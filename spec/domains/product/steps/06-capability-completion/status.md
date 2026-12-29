@@ -4,7 +4,7 @@
 - **当前状态**：已完成（本地可验证部分）
 - **进度**：100%（本地能力）；真实外部依赖集成留待后续
 - **负责人/子代理**：F-Agent-API / F-Workers / F-Infra + 主协调者
-- **最近更新**：2026-12-28
+- **最近更新**：2026-12-29
 
 ## 任务进度
 
@@ -20,7 +20,8 @@
 | T6.11 MCP Tool Gateway/API | 已完成 | `app/tools/mcp_tools.py`、`app/api/mcp.py`；读 R0/写 R3 门禁 |
 | T6.12 选品抓取接入 MCP | 已完成 | Meta Ads / 卖家精灵 MCP 优先，无 key 回退 demo |
 | T6.13 MCP 测试 | 已完成 | `tests/test_mcp.py`；全部 54 passed |
-| T6.7–T6.9 真实外设/SSE 增强 | 未开始 | 见 `tasks.md` 后续任务 |
+| T6.9 SSE Last-Event-ID 补发 | 已完成 | `app/api/agent.py`：SSE 帧递增 `id`，支持 `Last-Event-ID` Header 与 `last_event_id` 查询参数过滤补发；`tests/test_agent_api.py` 新增用例 |
+| T6.7–T6.8 真实外设集成 | 未开始 | 真实 PostgreSQL RLS、Keycloak/PlatformGateway/Shopify/ComfyUI/Sandbox/LiteLLM 适配器（需外部环境，保留） |
 
 ## 已完成产出
 
@@ -38,3 +39,4 @@
 ## 变更记录
 
 - 2026-12-28：三子代理并行补齐 Agent API/SSE、Outbox/Celery、Alembic/RLS/Checkpointer；主协调者完成 `enqueue_process` 接线；pytest 48 passed。
+- 2026-12-29：补齐 T6.9 SSE Last-Event-ID 补发（SSE 帧 id + Header/查询参数过滤）；后端全量 `uv run pytest -q` = 88 passed, 2 skipped（PG 集成用例默认跳过）。

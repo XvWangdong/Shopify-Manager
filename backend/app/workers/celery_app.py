@@ -3,6 +3,7 @@ from __future__ import annotations
 import os
 
 from celery import Celery
+from celery.schedules import crontab
 
 
 def _env_flag(name: str) -> bool:
@@ -29,6 +30,20 @@ celery_app.conf.update(
         "product.media.process": {"queue": "product.media"},
         "product.listing.process": {"queue": "product.listing"},
         "product.outbox.dispatch": {"queue": "product.maintenance"},
+        "shared.outbox.relay": {"queue": "shared.events"},
+        "shared.retention.cleanup": {"queue": "shared.maintenance"},
+    },
+    beat_schedule={
+        "shared-outbox-relay": {
+            "task": "shared.outbox.relay",
+            "schedule": 30.0,
+            "options": {"queue": "shared.events"},
+        },
+        "shared-retention-cleanup": {
+            "task": "shared.retention.cleanup",
+            "schedule": crontab(minute=0, hour=3),
+            "options": {"queue": "shared.maintenance"},
+        },
     },
     task_always_eager=_env_flag("CELERY_TASK_ALWAYS_EAGER") or _env_flag("INLINE_TASKS"),
     task_eager_propagates=True,
