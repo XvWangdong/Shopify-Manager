@@ -1,9 +1,14 @@
 from __future__ import annotations
 
+import json
+import re
 from datetime import datetime, timezone
 from decimal import Decimal
 from typing import Any
 
+import httpx
+
+from app.config import settings
 from app.services.calc import calculate_dd
 
 
@@ -193,4 +198,97 @@ def suggest_media_params(spu: Any, current_params: dict[str, Any] | None = None)
     }
 
 
-__all__ = ["suggest_due_diligence", "generate_content_draft", "suggest_media_params"]
+_PRODUCT_PAGE_SYSTEM_PROMPT = """你是电商商品页面结构化解析助手。输入是从任意外部商品网页抓取的通用页面信息（url、final_url、title、meta、json_ld、text、images），不针对特定站点。
+请判断该页面是否是商品详情页，并抽取商品信息。
+仅输出一个 JSON 对象，不要输出解释或 Markdown：
+{
+  "is_product": true,
+  "title": "商品名称（去掉站点名/营销后缀，不能是 URL）",
+  "price_amount": 数字或字符串或 null,
+  "currency": "三位货币代码如 CNY/USD/EUR，无法确定填 null",
+  "brand": "品牌或 null",
+  "category": "类目或 null",
+  "description": "100-500 字商品描述或 null",
+  "images": ["商品主图的绝对 URL，优先取自输入图片，最多 8 张"],
+  "specs": {"规格名": "规格值"},
+  "confidence": 0.0到1.0的数字
+}
+规则：
+1. 只使用输入中实际存在的信息，禁止编造价格、图片、品牌或规格。
+2. 不要把整页站点标题、登录页标题或 URL 当作商品名。
+3. 若页面是登录/验证码/错误/列表/非商品页，返回 {"is_product": false}。
+4. images 只保留能识别为商品图片的 URL。"""
+
+
+def _strip_json_fence(text: str) -> str:
+    cleaned = (text or "").strip()
+    cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned, flags=re.I)
+    cleaned = re.sub(r"\s*```$", "", cleaned)
+    return cleaned.strip()
+
+
+def _extract_chat_content(payload: Any) -> str:
+    if not isinstance(payload, dict):
+        return ""
+    choices = payload.get("choices")
+    if not isinstance(choices, list) or not choices:
+        return ""
+    message = choices[0].get("message") if isinstance(choices[0], dict) else None
+    content = message.get("content") if isinstance(message, dict) else None
+    return content if isinstance(content, str) else ""
+
+
+def _chat_json(system_prompt: str, user_prompt: str) -> dict[str, Any] | None:
+    api_key = settings.llm_api_key
+    if not api_key:
+        return None
+    base_url = (settings.llm_base_url or "").rstrip("/")
+    endpoint = base_url if base_url.endswith("/chat/completions") else f"{base_url}/chat/completions"
+    payload: dict[str, Any] = {
+        "model": settings.llm_model,
+        "messages": [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_prompt},
+        ],
+        "temperature": 0,
+        "response_format": {"type": "json_object"},
+    }
+    headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
+    resp = httpx.post(endpoint, headers=headers, json=payload, timeout=settings.llm_timeout_s)
+    if resp.status_code == 400 and "response_format" in resp.text:
+        payload.pop("response_format", None)
+        resp = httpx.post(endpoint, headers=headers, json=payload, timeout=settings.llm_timeout_s)
+    resp.raise_for_status()
+    content = _strip_json_fence(_extract_chat_content(resp.json()))
+    if not content:
+        return None
+    try:
+        data = json.loads(content)
+    except ValueError:
+        start, end = content.find("{"), content.rfind("}")
+        if start < 0 or end <= start:
+            return None
+        try:
+            data = json.loads(content[start : end + 1])
+        except ValueError:
+            return None
+    return data if isinstance(data, dict) else None
+
+
+def parse_product_page(page: dict[str, Any]) -> dict[str, Any] | None:
+    """Parse a generic crawled product page with an OpenAI-compatible LLM."""
+    if settings.llm_stub or not settings.llm_api_key:
+        return None
+    user_prompt = json.dumps(page, ensure_ascii=False, default=str)
+    try:
+        return _chat_json(_PRODUCT_PAGE_SYSTEM_PROMPT, user_prompt)
+    except Exception:  # noqa: BLE001 - LLM failure should fall back to heuristics
+        return None
+
+
+__all__ = [
+    "suggest_due_diligence",
+    "generate_content_draft",
+    "suggest_media_params",
+    "parse_product_page",
+]

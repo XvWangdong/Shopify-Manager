@@ -808,3 +808,364 @@ INFO:     127.0.0.1:58266 - "GET /health HTTP/1.1" 404 Not Found
 INFO:     127.0.0.1:59326 - "GET /health HTTP/1.1" 404 Not Found
 INFO:     127.0.0.1:53936 - "GET /health HTTP/1.1" 404 Not Found
 INFO:     127.0.0.1:63653 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54064 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52515 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57544 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51428 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58820 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64970 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53299 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49368 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58465 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55153 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:61790 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55108 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:65488 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54095 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63006 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52173 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56348 - "GET /api/v1/shared/stores?page_size=100 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56352 - "GET /api/v1/shared/stores?page_size=100 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56350 - "GET /api/v1/product/listings?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51179 - "GET /api/v1/product/listings?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56347 - "GET /api/v1/product/products?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51181 - "GET /api/v1/product/products?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49676 - "GET /api/v1/shared/stores?page_size=100 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63800 - "GET /api/v1/shared/stores?page_size=100 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49677 - "GET /api/v1/product/crawl-tasks?page_size=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49679 - "GET /api/v1/product/crawl-templates?page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56583 - "GET /api/v1/product/crawl-templates?page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56581 - "GET /api/v1/product/crawl-tasks?page_size=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59033 - "POST /api/v1/product/crawl-tasks HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:59434 - "GET /api/v1/product/crawl-tasks/6adcc3e3-8812-4174-a881-3154292ff041 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59432 - "GET /api/v1/product/crawl-tasks?page_size=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55325 - "GET /api/v1/product/crawl-tasks/6adcc3e3-8812-4174-a881-3154292ff041 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54481 - "GET /api/v1/product/crawl-tasks/6adcc3e3-8812-4174-a881-3154292ff041/preview?page_size=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62717 - "GET /api/v1/product/candidates/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62718 - "GET /api/v1/product/candidates?page=1&page_size=8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51668 - "GET /api/v1/product/candidates/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51670 - "GET /api/v1/product/candidates?page=1&page_size=8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53756 - "GET /api/v1/shared/stores?page_size=100 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50407 - "GET /api/v1/shared/stores?page_size=100 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53760 - "GET /api/v1/product/crawl-templates?page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53759 - "GET /api/v1/product/crawl-tasks?page_size=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56843 - "GET /api/v1/product/crawl-templates?page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56845 - "GET /api/v1/product/crawl-tasks?page_size=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65035 - "GET /api/v1/product/candidates/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65036 - "GET /api/v1/product/candidates?page=1&page_size=8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60415 - "GET /api/v1/product/candidates/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60417 - "GET /api/v1/product/candidates?page=1&page_size=8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53596 - "GET /api/v1/shared/stores?page_size=100 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53597 - "GET /api/v1/product/listings?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50777 - "GET /api/v1/shared/stores?page_size=100 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64650 - "GET /api/v1/product/listings?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54436 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62800 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62993 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64857 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64057 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58360 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50687 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59654 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59364 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58767 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57398 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64364 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56528 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49733 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56063 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53648 - "GET /api/v1/shared/stores?page_size=100 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51206 - "GET /api/v1/shared/stores?page_size=100 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53650 - "GET /api/v1/product/assets?status=active&page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59595 - "GET /api/v1/product/assets?status=active&page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53378 - "GET /api/v1/shared/stores?page_size=100 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60917 - "GET /api/v1/shared/stores?page_size=100 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53380 - "GET /api/v1/product/listings?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54048 - "GET /api/v1/product/listings?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50728 - "GET /api/v1/shared/stores?page_size=100 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51565 - "GET /api/v1/shared/stores?page_size=100 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50730 - "GET /api/v1/product/listings?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60030 - "GET /api/v1/product/listings?page_size=100 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64592 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62040 - "GET /api/v1/shared/stores?page_size=100 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51080 - "GET /api/v1/shared/stores?page_size=100 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62044 - "GET /api/v1/product/crawl-templates?page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62043 - "GET /api/v1/product/crawl-tasks?page_size=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60703 - "GET /api/v1/product/crawl-templates?page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60705 - "GET /api/v1/product/crawl-tasks?page_size=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56253 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52074 - "GET /api/v1/product/crawl-tasks/12dc45ea-3137-47ad-b012-0a5c682046ef HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54640 - "GET /api/v1/product/crawl-tasks/12dc45ea-3137-47ad-b012-0a5c682046ef/preview?page_size=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59510 - "GET /api/v1/product/crawl-tasks/2b3e0232-9813-44b9-96c2-0505b6f0cee4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64857 - "GET /api/v1/product/crawl-tasks/2b3e0232-9813-44b9-96c2-0505b6f0cee4/preview?page_size=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57551 - "GET /api/v1/product/crawl-tasks/2b3e0232-9813-44b9-96c2-0505b6f0cee4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64480 - "GET /api/v1/product/crawl-tasks/12dc45ea-3137-47ad-b012-0a5c682046ef HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65071 - "GET /api/v1/product/crawl-tasks/12dc45ea-3137-47ad-b012-0a5c682046ef/preview?page_size=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57342 - "POST /api/v1/product/crawl-tasks/12dc45ea-3137-47ad-b012-0a5c682046ef/actions/confirm HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62862 - "GET /api/v1/product/crawl-tasks?page_size=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60493 - "GET /api/v1/product/candidates/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60494 - "GET /api/v1/product/candidates?page=1&page_size=8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63970 - "GET /api/v1/product/candidates/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63972 - "GET /api/v1/product/candidates?page=1&page_size=8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52876 - "GET /api/v1/shared/stores?page_size=100 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51618 - "GET /api/v1/shared/stores?page_size=100 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52877 - "GET /api/v1/product/crawl-tasks?page_size=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52879 - "GET /api/v1/product/crawl-templates?page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63060 - "GET /api/v1/product/crawl-tasks?page_size=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63062 - "GET /api/v1/product/crawl-templates?page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55562 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57047 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53733 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51449 - "GET /api/v1/product/candidates/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51450 - "GET /api/v1/product/candidates?page=1&page_size=8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64056 - "GET /api/v1/product/candidates/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59544 - "GET /api/v1/product/candidates?page=1&page_size=8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52249 - "POST /api/v1/product/candidates/actions/batch-transfer-dd HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51172 - "GET /api/v1/product/candidates/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51171 - "GET /api/v1/product/candidates?page=1&page_size=8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52687 - "GET /api/v1/product/candidates?status=pending&page_size=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49677 - "GET /api/v1/product/candidates?status=pending&page_size=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51682 - "GET /api/v1/product/due-diligences/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51684 - "GET /api/v1/product/due-diligences?page=1&page_size=8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51948 - "GET /api/v1/product/due-diligences/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58988 - "GET /api/v1/product/due-diligences?page=1&page_size=8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63386 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49937 - "GET /api/v1/product/due-diligences/b37e435d-facf-42cb-8000-d06459f56e24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51382 - "GET /api/v1/product/due-diligences/b37e435d-facf-42cb-8000-d06459f56e24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51639 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53951 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51411 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53641 - "GET /api/v1/shared/stores?page_size=100 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57602 - "GET /api/v1/shared/stores?page_size=100 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53644 - "GET /api/v1/product/crawl-templates?page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53642 - "GET /api/v1/product/crawl-tasks?page_size=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56957 - "GET /api/v1/product/crawl-templates?page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56959 - "GET /api/v1/product/crawl-tasks?page_size=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59998 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64888 - "GET /api/v1/product/candidates/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64890 - "GET /api/v1/product/candidates?page=1&page_size=8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63838 - "GET /api/v1/product/candidates/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63322 - "GET /api/v1/product/candidates?page=1&page_size=8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62751 - "GET /api/v1/product/candidates/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62752 - "GET /api/v1/product/candidates?page=1&page_size=8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51212 - "GET /api/v1/product/candidates/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51214 - "GET /api/v1/product/candidates?page=1&page_size=8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50312 - "GET /api/v1/product/candidates/854555bf-7378-461a-b2ce-e935df357192 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50142 - "GET /api/v1/product/candidates/854555bf-7378-461a-b2ce-e935df357192 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60301 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60785 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59604 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64719 - "GET /api/v1/product/candidates/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64720 - "GET /api/v1/product/candidates?page=1&page_size=8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65005 - "GET /api/v1/product/candidates/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64714 - "GET /api/v1/product/candidates?page=1&page_size=8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61838 - "GET /api/v1/product/candidates/854555bf-7378-461a-b2ce-e935df357192 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52115 - "GET /api/v1/product/candidates/854555bf-7378-461a-b2ce-e935df357192 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60317 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54846 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53713 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56321 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51920 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:65114 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52514 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57448 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55818 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60014 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60781 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50063 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:61942 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59860 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64352 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57664 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57952 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50393 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:65304 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56009 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50893 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56067 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58767 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62097 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54488 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51178 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51086 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57453 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58979 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55673 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51736 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57367 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51587 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:61775 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50129 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:65310 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58404 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58047 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56552 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56616 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63992 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49671 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57431 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58739 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62431 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54971 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:61646 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59758 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52076 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:61181 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54407 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58432 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50914 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51354 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59542 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:61624 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58823 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63662 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64773 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51770 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58510 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56416 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51304 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52503 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49881 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53756 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:61902 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54972 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60825 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53658 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51119 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55166 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55487 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58348 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64534 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49784 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55487 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49671 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54231 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63798 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:61271 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60675 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60589 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52660 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49927 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:65407 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58812 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51950 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63536 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59813 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53274 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52154 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54046 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59427 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56842 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58799 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64914 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59604 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54261 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58368 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59312 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53001 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49678 - "GET /api/v1/shared/stores?page_size=100 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:61276 - "GET /api/v1/shared/stores?page_size=100 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49680 - "GET /api/v1/product/crawl-templates?page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49679 - "GET /api/v1/product/crawl-tasks?page_size=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63665 - "GET /api/v1/product/crawl-templates?page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63667 - "GET /api/v1/product/crawl-tasks?page_size=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61430 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:65460 - "POST /api/v1/product/crawl-tasks HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:54290 - "GET /api/v1/product/crawl-tasks?page_size=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54292 - "GET /api/v1/product/crawl-tasks/dc09906f-506d-4608-bfac-dc2a00f3d198 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56733 - "GET /api/v1/product/crawl-tasks/dc09906f-506d-4608-bfac-dc2a00f3d198 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49174 - "GET /api/v1/product/crawl-tasks/6adcc3e3-8812-4174-a881-3154292ff041 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60821 - "GET /api/v1/product/crawl-tasks/6adcc3e3-8812-4174-a881-3154292ff041/preview?page_size=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54530 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50974 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59294 - "POST /api/v1/product/crawl-tasks HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:62751 - "GET /api/v1/product/crawl-tasks/a1f36de0-8514-4edc-9e38-1f0803c819e8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62752 - "GET /api/v1/product/crawl-tasks?page_size=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59064 - "GET /api/v1/product/crawl-tasks/a1f36de0-8514-4edc-9e38-1f0803c819e8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59124 - "GET /api/v1/product/crawl-tasks/a1f36de0-8514-4edc-9e38-1f0803c819e8/preview?page_size=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49897 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59218 - "POST /api/v1/product/crawl-tasks HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:58701 - "GET /api/v1/product/crawl-tasks?page_size=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58703 - "GET /api/v1/product/crawl-tasks/3ac31dd7-1567-466f-bd25-5cadd7eb1ab7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60257 - "GET /api/v1/product/crawl-tasks/3ac31dd7-1567-466f-bd25-5cadd7eb1ab7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61594 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57632 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63907 - "GET /api/v1/product/crawl-tasks/3ac31dd7-1567-466f-bd25-5cadd7eb1ab7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63909 - "GET /api/v1/product/crawl-tasks/3ac31dd7-1567-466f-bd25-5cadd7eb1ab7/preview?page_size=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52086 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50131 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50062 - "POST /api/v1/product/crawl-tasks HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:65260 - "GET /api/v1/product/crawl-tasks?page_size=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65258 - "GET /api/v1/product/crawl-tasks/fb4e8803-5a71-48c6-9b6f-827a5f7df68c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54851 - "GET /api/v1/product/crawl-tasks/fb4e8803-5a71-48c6-9b6f-827a5f7df68c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60783 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49671 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57954 - "POST /api/v1/product/crawl-tasks/fb4e8803-5a71-48c6-9b6f-827a5f7df68c/actions/cancel HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52530 - "GET /api/v1/product/crawl-tasks?page_size=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53183 - "GET /api/v1/product/crawl-tasks/fb4e8803-5a71-48c6-9b6f-827a5f7df68c/preview?page_size=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60643 - "GET /api/v1/product/crawl-tasks/fb4e8803-5a71-48c6-9b6f-827a5f7df68c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55940 - "GET /api/v1/product/crawl-tasks/fb4e8803-5a71-48c6-9b6f-827a5f7df68c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63636 - "GET /api/v1/product/crawl-tasks/fb4e8803-5a71-48c6-9b6f-827a5f7df68c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65153 - "GET /api/v1/product/crawl-tasks/fb4e8803-5a71-48c6-9b6f-827a5f7df68c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56611 - "GET /api/v1/product/crawl-tasks/fb4e8803-5a71-48c6-9b6f-827a5f7df68c HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61540 - "POST /api/v1/product/crawl-tasks HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:62056 - "GET /api/v1/product/crawl-tasks?page_size=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62055 - "GET /api/v1/product/crawl-tasks/301d399e-e2eb-4d8d-9fe3-350937ab653a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51353 - "GET /api/v1/product/crawl-tasks/301d399e-e2eb-4d8d-9fe3-350937ab653a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51357 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53461 - "GET /api/v1/product/crawl-tasks/3ac31dd7-1567-466f-bd25-5cadd7eb1ab7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57341 - "GET /api/v1/product/crawl-tasks/3ac31dd7-1567-466f-bd25-5cadd7eb1ab7/preview?page_size=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55215 - "GET /api/v1/product/crawl-tasks/301d399e-e2eb-4d8d-9fe3-350937ab653a HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62472 - "GET /api/v1/product/crawl-tasks/301d399e-e2eb-4d8d-9fe3-350937ab653a/preview?page_size=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55489 - "POST /api/v1/product/crawl-tasks HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:54539 - "GET /api/v1/product/crawl-tasks/fc429c02-3853-491c-a88a-4b561e41e92b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54541 - "GET /api/v1/product/crawl-tasks?page_size=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63409 - "GET /api/v1/product/crawl-tasks/fc429c02-3853-491c-a88a-4b561e41e92b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52174 - "GET /api/v1/product/crawl-tasks/fc429c02-3853-491c-a88a-4b561e41e92b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61721 - "GET /api/v1/product/crawl-tasks/fc429c02-3853-491c-a88a-4b561e41e92b/preview?page_size=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64392 - "GET /api/v1/product/crawl-tasks/fc429c02-3853-491c-a88a-4b561e41e92b HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65100 - "GET /api/v1/product/crawl-tasks/fc429c02-3853-491c-a88a-4b561e41e92b/preview?page_size=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59986 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58446 - "POST /api/v1/product/crawl-tasks/fc429c02-3853-491c-a88a-4b561e41e92b/actions/confirm HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54178 - "GET /api/v1/product/crawl-tasks?page_size=10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60969 - "GET /api/v1/product/candidates/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60971 - "GET /api/v1/product/candidates?page=1&page_size=8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50885 - "GET /api/v1/product/candidates/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59437 - "GET /api/v1/product/candidates?page=1&page_size=8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57682 - "GET /api/v1/product/candidates/854555bf-7378-461a-b2ce-e935df357192 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62307 - "GET /api/v1/product/candidates/854555bf-7378-461a-b2ce-e935df357192 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56069 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53395 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55246 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63284 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53351 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51294 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51616 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56362 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62201 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60351 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54432 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:61546 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60058 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51373 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53615 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:61142 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55963 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59355 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60218 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56130 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58407 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:61700 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63858 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51761 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64767 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54323 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49671 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57479 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64811 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54191 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56386 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56694 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52027 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52789 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63335 - "GET /health HTTP/1.1" 404 Not Found

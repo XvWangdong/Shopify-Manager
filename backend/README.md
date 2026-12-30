@@ -59,7 +59,12 @@ Docker/CI/CD 部署方式见仓库根目录 `../DEPLOYMENT.md`。
 | `PRODUCT_DB_SCHEMA` | 空 | PostgreSQL 下使用的 schema（产品域为 `product`） |
 | `INLINE_TASKS` | `true` | 是否同步/本地执行后台任务（配合 `CELERY_TASK_ALWAYS_EAGER`） |
 | `DEV_AUTH` | `true` | 开发模式 Header 鉴权；关闭后需真实认证上下文 |
-| `LLM_STUB` | `true` | 是否使用 LLM 模拟输出 |
+| `LLM_STUB` | `true` | 是否使用 LLM 模拟输出；设为 `false` 且配置 `LLM_API_KEY` 后启用真实大模型 |
+| `LLM_BASE_URL` | `https://api.openai.com/v1` | OpenAI 兼容 API 地址（也兼容 `OPENAI_BASE_URL`） |
+| `LLM_API_KEY` | 空 | 大模型 API Key（也兼容 `OPENAI_API_KEY`）；未配置时单链接抓取回退启发式解析 |
+| `LLM_MODEL` | `gpt-4o-mini` | 大模型名称 |
+| `LLM_TIMEOUT_S` | `60` | 大模型请求超时秒数 |
+| `LLM_PAGE_TEXT_LIMIT` | `12000` | 发送给大模型的页面正文最大字符数 |
 | `CRAWLER_TIMEOUT_S` | `10` | 抓取请求超时秒数 |
 | `OUTBOX_PUBLISH_URL` | 空 | 外部事件投递地址；为空时外部事件本地 no-op |
 | `CELERY_BROKER_URL` / `RABBITMQ_URL` | 空（回退 `memory://`） | Celery broker 地址 |
@@ -88,7 +93,7 @@ Docker/CI/CD 部署方式见仓库根目录 `../DEPLOYMENT.md`。
 - 默认 `DATABASE_URL=sqlite:///./product.db`；测试在 `tests/conftest.py` 里改为临时 SQLite 并在每个用例前重置
 - `platform_stub`（`app/adapters/platform.py`）为内存实现：审批单、发布记录、模拟 Shopify 发布/下架成功或失败
 - `agent_runtime_stub`（`app/adapters/agent_runtime.py`）同步执行 LangGraph 主图并记录运行状态
-- 抓取数据源 `meta_ad_library` / `sellersprite`：对应 MCP 服务配置就绪时优先走真实 MCP（Meta `ads_library_search`、卖家精灵 `product_research`/`asin.detail|asin.list`）；未配置 key 时回退固定 demo 数据；`single_url` 发真实 HTTP 请求并做 SSRF 校验
+- 抓取数据源 `meta_ad_library` / `sellersprite`：对应 MCP 服务配置就绪时优先走真实 MCP（Meta `ads_library_search`、卖家精灵 `product_research`/`asin.detail|asin.list`）；未配置 key 时回退固定 demo 数据；`single_url` 通用抓取网页信息（优先 Firecrawl MCP，回退 httpx + SSRF 校验），抽取标题/meta/JSON-LD/正文/图片后交给 LLM 解析商品字段；未配置 LLM 时回退启发式解析，解析不到具体商品信息则返回 `PRODUCT_CRAWL_PARSE_FAILED`
 - 已提供 Alembic 迁移与 PostgreSQL RLS 策略脚本，但本地 SQLite 不启用 RLS，业务层仍用 `ensure_site_access` 做站点隔离
 - Outbox 事件可由 `app/events/outbox.py` 分发，内部事件转 Celery 任务，本地默认 eager 同步执行
 

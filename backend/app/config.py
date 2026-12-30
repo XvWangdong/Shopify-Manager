@@ -31,6 +31,11 @@ class Settings:
     default_site_ids: str = os.getenv("DEFAULT_SITE_IDS", "")
     crawler_timeout_s: int = int(os.getenv("CRAWLER_TIMEOUT_S", "10"))
     llm_stub: bool = os.getenv("LLM_STUB", "true").lower() in {"1", "true", "yes"}
+    llm_base_url: str = os.getenv("LLM_BASE_URL") or os.getenv("OPENAI_BASE_URL") or "https://api.openai.com/v1"
+    llm_api_key: str = os.getenv("LLM_API_KEY") or os.getenv("OPENAI_API_KEY", "")
+    llm_model: str = os.getenv("LLM_MODEL", "gpt-4o-mini")
+    llm_timeout_s: int = int(os.getenv("LLM_TIMEOUT_S", "60"))
+    llm_page_text_limit: int = int(os.getenv("LLM_PAGE_TEXT_LIMIT", "12000"))
     postgres_checkpointer: bool = os.getenv("LANGGRAPH_POSTGRES_CHECKPOINTER", "false").lower() in {"1", "true", "yes"}
     postgres_checkpointer_schema: str = os.getenv("LANGGRAPH_CHECKPOINTER_SCHEMA", "")
     shared_storage_provider: str = os.getenv("SHARED_STORAGE_PROVIDER", "local").strip().lower()
